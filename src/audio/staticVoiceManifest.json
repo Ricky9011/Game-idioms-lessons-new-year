@@ -1,0 +1,18 @@
+{
+  "es": {
+    "welcomeStage": "/assets/audio/voices/es/welcomeStage.mp3",
+    "greatJob": "/assets/audio/voices/es/greatJob.mp3",
+    "wrongTry": "/assets/audio/voices/es/wrongTry.mp3",
+    "freeze": "/assets/audio/voices/es/freeze.mp3"
+  },
+  "pt": {
+    "welcomeStage": "/assets/audio/voices/pt/welcomeStage.mp3",
+    "greatJob": "/assets/audio/voices/pt/greatJob.mp3",
+    "wrongTry": "/assets/audio/voices/pt/wrongTry.mp3"
+  },
+  "en": {
+    "welcomeStage": "/assets/audio/voices/en/welcomeStage.mp3",
+    "greatJob": "/assets/audio/voices/en/greatJob.mp3",
+    "wrongTry": "/assets/audio/voices/en/wrongTry.mp3"
+  }
+}

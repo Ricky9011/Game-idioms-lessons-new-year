@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluff's Magic Snow Globe — New Year Mix-Up!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      background: #140c1f;
+      color: #fff;
+    }
+
+    /* ==================== COZY WOODEN CABIN BACKGROUND ==================== */
+    .cabin-wall {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse at 12% 75%, rgba(255, 138, 43, 0.28) 0%, transparent 48%),
+        radial-gradient(ellipse at 25% 20%, rgba(255, 195, 110, 0.14) 0%, transparent 50%),
+        radial-gradient(ellipse at 78% 25%, rgba(96, 165, 250, 0.16) 0%, transparent 50%),
+        linear-gradient(180deg, #3c2215 0%, #28150c 58%, #1a0d07 100%);
+    }
+
+    .fireplace-glow {
+      position: fixed; left: -10vw; bottom: 12vh; width: 42vw; height: 55vh;
+      z-index: 1; pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 145, 50, 0.22) 0%, rgba(255, 90, 20, 0.08) 45%, transparent 70%);
+      animation: fireFlicker 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes fireFlicker {
+      0% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 0.8; transform: scale(0.98); }
+    }
+
+    .cabin-planks {
+      position: fixed; inset: 0; z-index: 1; opacity: 0.24; pointer-events: none;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 56px, rgba(0,0,0,0.75) 56px, rgba(0,0,0,0.75) 59px),
+        repeating-linear-gradient(90deg, rgba(255,215,165,0.035) 0px, rgba(255,215,165,0.035) 2px, transparent 2px, transparent 150px);
+    }
+
+    .wood-table {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      height: 23vh; min-height: 115px; z-index: 4;
+      background:
+        linear-gradient(180deg, rgba(255, 220, 160, 0.24) 0%, transparent 12%),
+        linear-gradient(180deg, #6e4126 0%, #4a2815 48%, #2b1409 100%);
+      box-shadow: 0 -12px 38px rgba(0,0,0,0.6), inset 0 3px 0 rgba(255, 220, 165, 0.26);
+      border-top: 2px solid rgba(255, 200, 130, 0.3);
+    }
+
+    /* ==================== DISCO OVERLAY (PARTY MODE) ==================== */
+    .disco-overlay {
+      position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+      transition: opacity 0.6s ease;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.22), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(250, 204, 21, 0.18), transparent 45%);
+    }
+    body.party-mode .disco-overlay {
+      opacity: 1;
+      animation: discoPulse 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes discoPulse {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(55deg); }
+    }
+
+    /* ==================== TOP CABIN FAIRY LIGHTS (ITEM 6) ==================== */
+    .top-garland {
+      position: fixed; top: 0; left: 0; width: 100%; height: 78px;
+      z-index: 12; pointer-events: none;
+    }
+    .cabin-bulb { opacity: 0.22; transition: opacity 0.6s ease, filter 0.6s ease; }
+    body.sky-mixed .cabin-bulb:nth-child(odd) { animation: brokenFlicker 2.4s infinite; }
+    body.sky-fixed .cabin-bulb { opacity: 1; animation: warmTwinkle 1.4s ease-in-out infinite alternate; }
+    body.sky-fixed .cabin-bulb:nth-child(2n) { animation-delay: 0.35s; }
+    body.sky-fixed .cabin-bulb:nth-child(3n) { animation-delay: 0.75s; }
+
+    @keyframes brokenFlicker {
+      0%, 40%, 44%, 100% { opacity: 0.15; }
+      42% { opacity: 0.75; }
+      78% { opacity: 0.2; }
+      80% { opacity: 0.6; }
+    }
+    @keyframes warmTwinkle {
+      0% { opacity: 0.72; filter: drop-shadow(0 0 4px currentColor); }
+      100% { opacity: 1; filter: drop-shadow(0 0 13px currentColor); }
+    }
+
+    /* ==================== FROSTY CABIN WINDOW (ITEM 6) ==================== */
+    .cabin-window {
+      position: fixed; top: 4.5vh; right: 4vw;
+      width: min(35vw, 450px); height: min(43vh, 320px);
+      z-index: 2; border-radius: 22px;
+      border: 12px solid #59331d;
+      box-shadow: 0 16px 42px rgba(0,0,0,0.58), inset 0 0 28px rgba(255,255,255,0.22), 0 0 0 3px #361c0e;
+      overflow: hidden; cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.4s ease;
+    }
+    .cabin-window:hover {
+      box-shadow: 0 16px 44px rgba(0,0,0,0.62), 0 0 26px rgba(255, 224, 102, 0.5), 0 0 0 3px #ffe066;
+    }
+    .win-sky-summer {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 58%, #fef08a 100%);
+      transition: opacity 0.9s ease; opacity: 1;
+    }
+    body.sky-fixed .win-sky-summer { opacity: 0; pointer-events: none; }
+
+    .win-sky-winter {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 25%, #1e3a8a 0%, #0f172a 65%, #070b1a 100%);
+      transition: opacity 0.9s ease; opacity: 0;
+    }
+    body.sky-fixed .win-sky-winter { opacity: 1; }
+
+    .summer-sun { animation: sunSpin 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes sunSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .win-aurora {
+      position: absolute; inset: -10% -20%;
+      background: linear-gradient(112deg, transparent 18%, rgba(52, 211, 153, 0.52) 38%, rgba(167, 139, 250, 0.48) 58%, rgba(244, 114, 182, 0.34) 74%, transparent 88%);
+      filter: blur(18px);
+      animation: auroraDrift 6.5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translateX(-18px) rotate(-6deg) scaleY(1); }
+      100% { transform: translateX(24px) rotate(-2deg) scaleY(1.22); }
+    }
+
+    .window-frame-cross { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+    .window-frame-cross::before {
+      content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 10px; transform: translateX(-50%); background: #59331d;
+      box-shadow: 2px 0 4px rgba(0,0,0,0.35);
+    }
+    .window-frame-cross::after {
+      content: ''; position: absolute; left: 0; right: 0; top: 52%;
+      height: 10px; transform: translateY(-50%); background: #59331d;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+    }
+
+    /* ==================== FULLSCREEN FX CANVAS ==================== */
+    #fxCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 35; pointer-events: none;
+    }
+
+    /* ==================== MAIN STAGE ==================== */
+    .stage {
+      position: relative; z-index: 10; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2vh 3vw 10vh 3vw; gap: clamp(18px, 4.5vw, 72px);
+    }
+
+    /* ==================== SNOW GLOBE ==================== */
+    .globe-stage {
+      position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      width: min(60vh, 47vw, 540px);
+    }
+    .globe-stage.shaking { animation: globeShake 0.85s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes globeShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      12% { transform: translate(-15px, -6px) rotate(-6deg); }
+      24% { transform: translate(16px, 5px) rotate(6deg); }
+      36% { transform: translate(-18px, -7px) rotate(-7deg); }
+      48% { transform: translate(16px, 6px) rotate(6deg); }
+      62% { transform: translate(-12px, -4px) rotate(-4deg); }
+      76% { transform: translate(9px, 3px) rotate(3deg); }
+      88% { transform: translate(-4px, -1px) rotate(-1deg); }
+    }
+
+    .globe-sphere-wrap {
+      position: relative; width: 100%; aspect-ratio: 1 / 1;
+      border-radius: 50%; overflow: hidden; background: #1d3261;
+      box-shadow:
+        0 24px 58px rgba(0, 0, 0, 0.62),
+        0 0 0 3px rgba(255, 255, 255, 0.3),
+        inset 0 0 46px rgba(255, 255, 255, 0.18);
+      transition: box-shadow 0.8s ease;
+    }
+    body.sky-fixed .globe-sphere-wrap {
+      box-shadow:
+        0 24px 62px rgba(0, 0, 0, 0.6),
+        0 0 54px rgba(255, 218, 110, 0.45),
+        0 0 0 3px rgba(255, 238, 175, 0.62),
+        inset 0 0 46px rgba(255, 230, 150, 0.22);
+    }
+
+    .globe-sky-inner {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(circle at 50% 25%, #3b4b7a 0%, #1c274d 60%, #111834 100%);
+      transition: background 0.9s ease;
+    }
+    body.sky-fixed .globe-sky-inner {
+      background: radial-gradient(circle at 50% 22%, #1d3c82 0%, #0f1f4d 58%, #08112e 100%);
+    }
+
+    #globeWeatherCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border-radius: 50%; z-index: 6; pointer-events: none;
+    }
+    .globe-scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 7; }
+    .globe-glass {
+      position: absolute; inset: 0; border-radius: 50%; z-index: 9; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 26% 20%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.14) 18%, transparent 38%),
+        radial-gradient(ellipse at 76% 78%, rgba(180, 225, 255, 0.2) 0%, transparent 34%),
+        radial-gradient(circle at 50% 50%, transparent 66%, rgba(8, 15, 36, 0.36) 100%);
+      box-shadow: inset 0 6px 20px rgba(255, 255, 255, 0.38);
+    }
+
+    .clickable-item { cursor: pointer; transition: filter 0.22s ease; }
+    .clickable-item:hover { filter: drop-shadow(0 0 10px rgba(255, 232, 115, 0.9)); }
+
+    .swap-layer {
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box; transform-origin: center;
+    }
+    .swap-hidden { opacity: 0; transform: scale(0.35) rotate(-18deg); pointer-events: none; }
+    .swap-visible { opacity: 1; transform: scale(1) rotate(0deg); }
+
+    /* House Flip */
+    #house-group {
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box; transform-origin: center;
+    }
+    #house-group.mixed { transform: translate(0px, -16px) rotate(172deg); }
+    #house-group.fixed { transform: translate(0px, 0px) rotate(0deg); }
+    .house-win { fill: #24304d; transition: fill 0.6s ease, filter 0.6s ease; }
+    #house-group.fixed .house-win { fill: #ffe066; filter: drop-shadow(0 0 6px #fbbf24); }
+    .chimney-smoke { opacity: 0; transition: opacity 0.6s ease; }
+    #house-group.fixed .chimney-smoke { opacity: 0.9; animation: smokePuff 3s ease-out infinite; }
+    @keyframes smokePuff {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translate(10px, -32px) scale(1.45); opacity: 0; }
+    }
+
+    /* Penguins Waddle */
+    .penguin-happy { transform-box: fill-box; transform-origin: bottom center; animation: penguinWaddle 1.8s ease-in-out infinite; }
+    body.party-mode .penguin-happy { animation: penguinWaddle 0.55s ease-in-out infinite; }
+    @keyframes penguinWaddle {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    /* Globe Wooden Base */
+    .globe-base-svg {
+      width: 92%; margin-top: -11%; z-index: 10;
+      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.62));
+      pointer-events: none;
+    }
+    .base-star {
+      fill: #4f3a29; stroke: #8c6642; stroke-width: 1.5;
+      transition: fill 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.45s ease;
+      transform-box: fill-box; transform-origin: center;
+    }
+    .base-star.lit { fill: #ffe066; stroke: #fff9d6; transform: scale(1.25); filter: drop-shadow(0 0 7px #ffd24d); }
+    .base-bulb { opacity: 0.2; transition: opacity 0.6s ease; }
+    body.sky-fixed .base-bulb { opacity: 1; animation: warmTwinkle 1.3s ease-in-out infinite alternate; }
+
+    /* ==================== FLUFF THE MONSTER (3D-INSPIRED REDESIGN) ==================== */
+    .monster-stage {
+      position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end;
+      width: min(40vh, 34vw, 360px); margin-top: 6vh;
+    }
+
+    .speech-bubble {
+      position: relative; background: #ffffff; color: #1e2242;
+      padding: 13px 22px; border-radius: 24px;
+      font-size: clamp(0.95rem, 2vw, 1.42rem); font-weight: 700;
+      text-align: center; line-height: 1.22;
+      min-width: 210px; max-width: 325px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.38), 0 0 0 4px rgba(167, 139, 250, 0.55);
+      margin-bottom: 12px;
+    }
+    .speech-bubble::after {
+      content: ''; position: absolute; bottom: -13px; left: 50%;
+      transform: translateX(-50%);
+      border-width: 14px 13px 0 13px; border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+    .speech-bubble.pop { animation: bubblePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes bubblePop { 0% { transform: scale(0.84); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+    .monster-wrap {
+      width: 100%; cursor: pointer;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.52));
+      animation: monsterBreathe 3.4s ease-in-out infinite;
+    }
+    .monster-wrap.bounce { animation: monsterBounce 0.52s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .monster-wrap.talking { animation: puppetBounce 0.22s ease-in-out infinite alternate; }
+    body.party-mode .monster-wrap { animation: monsterParty 0.62s ease-in-out infinite; }
+
+    @keyframes monsterBreathe { 0%, 100% { transform: scaleY(1) translateY(0); } 50% { transform: scaleY(1.022) translateY(-3px); } }
+    @keyframes monsterBounce {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-22px) scale(1.05, 0.96); }
+      70% { transform: translateY(4px) scale(0.96, 1.04); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes puppetBounce { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-8px) scale(1.025); } }
+    @keyframes monsterParty { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-22px) rotate(4deg); } }
+
+    .monster-eyes { transform-box: fill-box; transform-origin: center; animation: blinkEyes 4.2s infinite; }
+    @keyframes blinkEyes { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+
+    /* Floppy Ears Wiggle */
+    #f-ear-l { transform-box: fill-box; transform-origin: 90% 15%; animation: earWiggleL 4.5s ease-in-out infinite; }
+    #f-ear-r { transform-box: fill-box; transform-origin: 10% 15%; animation: earWiggleR 4.5s ease-in-out infinite; }
+    @keyframes earWiggleL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+    @keyframes earWiggleR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-5deg); } }
+    body.party-mode #f-ear-l { animation: earPartyL 0.45s ease-in-out infinite alternate; }
+    body.party-mode #f-ear-r { animation: earPartyR 0.45s ease-in-out infinite alternate; }
+    @keyframes earPartyL { 0% { transform: rotate(-10deg); } 100% { transform: rotate(24deg); } }
+    @keyframes earPartyR { 0% { transform: rotate(10deg); } 100% { transform: rotate(-24deg); } }
+
+    .monster-wrap.talking #fluff-mouth-talk {
+      animation: mouthTalk 0.16s ease-in-out infinite alternate;
+      transform-box: fill-box; transform-origin: center top;
+    }
+    @keyframes mouthTalk { 0% { transform: scaleY(0.42); } 100% { transform: scaleY(1.28); } }
+
+    #f-arm-l, #f-arm-r { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; }
+    #f-arm-l { transform-origin: 85% 30%; }
+    #f-arm-r { transform-origin: 15% 30%; }
+    .monster-wrap.arms-up #f-arm-l { transform: rotate(130deg) translate(4px, -14px); }
+    .monster-wrap.arms-up #f-arm-r { transform: rotate(-130deg) translate(-4px, -14px); }
+
+    /* Flying Swap Overlay */
+    #flyingSwap {
+      position: fixed; z-index: 45; pointer-events: none; opacity: 0;
+      width: 90px; height: 90px;
+      transition: left 0.72s cubic-bezier(0.34, 1.4, 0.64, 1), top 0.72s cubic-bezier(0.34, 1.4, 0.64, 1), transform 0.72s ease, opacity 0.2s ease;
+    }
+
+    /* ==================== INCOMING VIDEO CALL OVERLAY ==================== */
+    .call-overlay {
+      position: fixed; inset: 0; z-index: 70;
+      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.92) 0%, rgba(12, 10, 29, 0.97) 100%);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .call-overlay.hidden-call { opacity: 0; pointer-events: none; transform: scale(1.06); }
+
+    .call-card {
+      background: linear-gradient(160deg, rgba(49, 46, 129, 0.9), rgba(30, 27, 75, 0.96));
+      border: 2px solid rgba(167, 139, 250, 0.45);
+      border-radius: 32px; padding: 34px 44px; text-align: center;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.65), 0 0 50px rgba(56, 189, 248, 0.25);
+      max-width: 420px; width: 90%;
+    }
+    .call-avatar-ring {
+      width: 150px; height: 150px; margin: 0 auto 18px; border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8 0%, #6366f1 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+      animation: callPulse 1.6s infinite;
+      overflow: hidden; border: 4px solid #e0f2fe;
+    }
+    @keyframes callPulse {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7); }
+      70% { box-shadow: 0 0 0 26px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .btn-answer {
+      margin-top: 22px; padding: 14px 36px; border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff; font-size: 1.35rem; font-weight: 700;
+      border: 3px solid #bbf7d0; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: answerBounce 1.2s ease-in-out infinite;
+    }
+    .btn-answer:hover { transform: scale(1.06); box-shadow: 0 14px 34px rgba(34, 197, 94, 0.65); }
+    @keyframes answerBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    /* ==================== CELEBRATION BANNER & MEDAL POPUP ==================== */
+    .party-banner {
+      position: fixed; top: 2.5vh; left: 50%;
+      transform: translateX(-50%) scale(0.7); z-index: 42;
+      background: linear-gradient(135deg, #f59e0b, #ef4444, #ec4899);
+      padding: 10px 30px; border-radius: 999px; border: 3px solid #fef08a;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45), 0 0 28px rgba(250, 204, 21, 0.55);
+      font-size: clamp(1.2rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: 0.04em;
+      color: #ffffff; opacity: 0; pointer-events: none;
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .party-banner.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1); }
+
+    .medal-stage {
+      position: fixed; inset: 0; z-index: 65;
+      background: rgba(15, 10, 35, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+    }
+    .medal-stage.show { display: flex; }
+    .medal-card {
+      background: linear-gradient(145deg, #fef08a, #f59e0b);
+      color: #451a03; padding: 34px 48px; border-radius: 36px;
+      border: 6px solid #fffbeb; text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 60px rgba(250, 204, 21, 0.6);
+      animation: bubblePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 460px; width: 90%;
+    }
+
+    /* ==================== SLIM TEACHER BOTTOM BAR ==================== */
+    .teacher-bar {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      z-index: 40; display: flex; align-items: center; gap: 5px;
+      padding: 7px 10px; border-radius: 18px;
+      background: rgba(18, 12, 30, 0.84); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+      max-width: 98vw; flex-wrap: wrap; justify-content: center;
+    }
+    .t-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 12px;
+      font-size: 0.8rem; font-weight: 700; color: #f8fafc;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+    }
+    .t-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+    .t-btn:active { transform: scale(0.95); }
+    .t-btn.item-mixed { background: linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(147, 51, 234, 0.38)); border-color: rgba(244, 114, 182, 0.55); }
+    .t-btn.item-fixed { background: linear-gradient(135deg, #22c55e, #15803d); border-color: rgba(187, 247, 208, 0.65); }
+    .t-btn.btn-mixup { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: rgba(254, 202, 202, 0.55); }
+    .t-btn.btn-fixall { background: linear-gradient(135deg, #0ea5e9, #0369a1); border-color: rgba(186, 230, 253, 0.55); }
+    .t-btn.btn-party { background: linear-gradient(135deg, #f59e0b, #d97706); border-color: rgba(254, 240, 138, 0.6); }
+    .t-btn.puppet-active { background: linear-gradient(135deg, #a855f7, #7e22ce); border-color: #e9d5ff; box-shadow: 0 0 14px rgba(168, 85, 247, 0.7); }
+    .bar-sep { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.2); margin: 0 2px; }
+
+    /* ==================== MODALS (HELP & MEDALS) ==================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(10, 6, 20, 0.74); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #1f1736; border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 22px; max-width: 520px; width: 100%; padding: 22px 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6); font-family: 'Nunito', sans-serif;
+    }
+    .kbd {
+      display: inline-block; padding: 1px 7px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fde047; font-weight: 800; font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body class="sky-mixed">
+
+  <!-- ==================== INCOMING VIDEO CALL OVERLAY ==================== -->
+  <div class="call-overlay" id="callOverlay">
+    <div class="call-card">
+      <div class="text-sm uppercase tracking-widest text-sky-300 font-bold mb-3">Incoming Magic Video Call</div>
+      <div class="call-avatar-ring">
+        <!-- Mini Fluff Portrait -->
+        <svg viewBox="0 0 160 160" width="142" height="142" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="95" rx="18" ry="38" transform="rotate(18 32 95)" fill="#38bdf8"/>
+          <ellipse cx="34" cy="98" rx="10" ry="26" transform="rotate(18 34 98)" fill="#fda4af"/>
+          <ellipse cx="128" cy="95" rx="18" ry="38" transform="rotate(-18 128 95)" fill="#38bdf8"/>
+          <ellipse cx="126" cy="98" rx="10" ry="26" transform="rotate(-18 126 98)" fill="#fda4af"/>
+          <circle cx="80" cy="84" r="50" fill="#7dd3fc"/>
+          <circle cx="52" cy="54" r="11" fill="#c084fc" opacity="0.65"/>
+          <circle cx="110" cy="60" r="9" fill="#c084fc" opacity="0.65"/>
+          <circle cx="63" cy="78" r="14" fill="#fff"/><circle cx="97" cy="78" r="14" fill="#fff"/>
+          <circle cx="65" cy="79" r="9" fill="#d97706"/><circle cx="95" cy="79" r="9" fill="#d97706"/>
+          <circle cx="65" cy="79" r="5" fill="#1e1b4b"/><circle cx="95" cy="79" r="5" fill="#1e1b4b"/>
+          <circle cx="61" cy="74" r="3.5" fill="#fff"/><circle cx="91" cy="74" r="3.5" fill="#fff"/>
+          <ellipse cx="48" cy="94" rx="9" ry="5" fill="#fb7185" opacity="0.5"/>
+          <ellipse cx="112" cy="94" rx="9" ry="5" fill="#fb7185" opacity="0.5"/>
+          <ellipse cx="80" cy="91" rx="6" ry="4" fill="#a855f7"/>
+          <path d="M 68 104 Q 80 116 92 104" fill="none" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="text-3xl font-bold text-white mb-1">Fluff is calling...</h1>
+      <p class="text-indigo-200 text-base">He needs your help with the Snow Globe!</p>
+      <button class="btn-answer" id="btnAnswerCall">📞 Answer Call!</button>
+    </div>
+  </div>
+
+  <!-- Background Cabin Layers -->
+  <div class="cabin-wall"></div>
+  <div class="fireplace-glow"></div>
+  <div class="cabin-planks"></div>
+  <div class="disco-overlay"></div>
+
+  <!-- Top Fairy Lights Garland (Item 6) -->
+  <svg class="top-garland" viewBox="0 0 1200 78" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 0 12 Q 150 58 300 18 Q 450 60 600 16 Q 750 60 900 18 Q 1050 58 1200 12" fill="none" stroke="#1f140c" stroke-width="3.5"/>
+    <g>
+      <circle class="cabin-bulb" cx="75" cy="30" r="7.5" fill="#ffe066" style="color:#ffe066"/>
+      <circle class="cabin-bulb" cx="150" cy="41" r="7.5" fill="#ff6b6b" style="color:#ff6b6b"/>
+      <circle class="cabin-bulb" cx="225" cy="31" r="7.5" fill="#4ade80" style="color:#4ade80"/>
+      <circle class="cabin-bulb" cx="375" cy="32" r="7.5" fill="#60a5fa" style="color:#60a5fa"/>
+      <circle class="cabin-bulb" cx="450" cy="43" r="7.5" fill="#ffe066" style="color:#ffe066"/>
+      <circle class="cabin-bulb" cx="525" cy="31" r="7.5" fill="#f472b6" style="color:#f472b6"/>
+      <circle class="cabin-bulb" cx="675" cy="31" r="7.5" fill="#4ade80" style="color:#4ade80"/>
+      <circle class="cabin-bulb" cx="750" cy="43" r="7.5" fill="#ff6b6b" style="color:#ff6b6b"/>
+      <circle class="cabin-bulb" cx="825" cy="32" r="7.5" fill="#ffe066" style="color:#ffe066"/>
+      <circle class="cabin-bulb" cx="975" cy="31" r="7.5" fill="#60a5fa" style="color:#60a5fa"/>
+      <circle class="cabin-bulb" cx="1050" cy="41" r="7.5" fill="#f472b6" style="color:#f472b6"/>
+      <circle class="cabin-bulb" cx="1125" cy="30" r="7.5" fill="#ffe066" style="color:#ffe066"/>
+    </g>
+  </svg>
+
+  <!-- Frosty Cabin Window (Item 6) -->
+  <div class="cabin-window" id="cabinWindow" title="Click to fix Sky & Lights! (Key 6)">
+    <div class="win-sky-summer">
+      <svg viewBox="0 0 400 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <g fill="#ffffff" opacity="0.92">
+          <circle cx="85" cy="95" r="22"/><circle cx="110" cy="88" r="26"/><circle cx="135" cy="98" r="20"/>
+          <circle cx="290" cy="145" r="18"/><circle cx="315" cy="140" r="22"/><circle cx="338" cy="148" r="16"/>
+        </g>
+        <g transform="translate(275, 72)">
+          <g class="summer-sun" stroke="#facc15" stroke-width="6" stroke-linecap="round">
+            <line x1="0" y1="-52" x2="0" y2="-38"/><line x1="0" y1="38" x2="0" y2="52"/>
+            <line x1="-52" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="52" y2="0"/>
+            <line x1="-37" y1="-37" x2="-27" y2="-27"/><line x1="27" y1="27" x2="37" y2="37"/>
+            <line x1="37" y1="-37" x2="27" y2="-27"/><line x1="-27" y1="27" x2="-37" y2="37"/>
+          </g>
+          <circle cx="0" cy="0" r="32" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="-11" cy="-5" r="4" fill="#1e293b"/><circle cx="11" cy="-5" r="4" fill="#1e293b"/>
+          <path d="M -12 8 Q 0 20 12 8" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="-18" cy="4" r="4.5" fill="#fb7185" opacity="0.5"/><circle cx="18" cy="4" r="4.5" fill="#fb7185" opacity="0.5"/>
+        </g>
+        <path d="M 0 235 Q 110 205 230 228 Q 330 208 400 232 L 400 280 L 0 280 Z" fill="#38bdf8" opacity="0.6"/>
+        <path d="M 0 250 Q 150 228 280 252 Q 350 242 400 255 L 400 280 L 0 280 Z" fill="#fde68a"/>
+      </svg>
+    </div>
+
+    <div class="win-sky-winter">
+      <div class="win-aurora"></div>
+      <svg viewBox="0 0 400 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <g fill="#fff7cc">
+          <circle cx="48" cy="42" r="2.2"/><circle cx="118" cy="28" r="1.8"/><circle cx="185" cy="54" r="2.5"/>
+          <circle cx="245" cy="36" r="2"/><circle cx="332" cy="48" r="2.6"/><circle cx="72" cy="112" r="1.8"/>
+          <circle cx="152" cy="128" r="2"/><circle cx="295" cy="115" r="2.2"/><circle cx="362" cy="98" r="1.8"/>
+        </g>
+        <path d="M 325 42 A 24 24 0 1 0 348 76 A 19 19 0 1 1 325 42 Z" fill="#fef08a" filter="drop-shadow(0 0 8px #fde047)"/>
+        <path d="M 0 235 Q 110 205 220 228 Q 320 202 400 226 L 400 280 L 0 280 Z" fill="#e2e8f0"/>
+        <polygon points="55,175 28,232 82,232" fill="#0f3d2e"/>
+        <polygon points="335,168 304,230 366,230" fill="#0f3d2e"/>
+      </svg>
+    </div>
+    <div class="window-frame-cross"></div>
+  </div>
+
+  <!-- Wooden Table -->
+  <div class="wood-table"></div>
+
+  <!-- Fullscreen FX Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Flying Carrot & Hat Animation Element -->
+  <svg id="flyingSwap" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="32" width="52" height="8" rx="3" fill="#1e293b"/>
+    <rect x="28" y="6" width="36" height="28" rx="3" fill="#1e293b"/>
+    <rect x="28" y="25" width="36" height="6" fill="#ef4444"/>
+    <polygon points="26,64 84,74 26,82" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+  </svg>
+
+  <!-- Party Celebration Banner -->
+  <div class="party-banner" id="partyBanner" title="Click to dismiss">
+    <span>🎉</span><span>HAPPY NEW YEAR!</span><span>🎆</span>
+  </div>
+
+  <!-- Student Medal Big Display -->
+  <div class="medal-stage" id="medalStage">
+    <div class="medal-card">
+      <div class="text-6xl mb-2">🏅✨</div>
+      <div class="text-sm uppercase tracking-widest font-extrabold text-amber-800">Official Snow Globe Hero</div>
+      <div class="text-4xl font-extrabold my-3 text-slate-900" id="medalWinnerName">Super Star!</div>
+      <p class="text-base font-bold text-amber-900 mb-5">You helped Fluff save the New Year!</p>
+      <button id="closeMedalDisplay" class="px-6 py-2 rounded-full bg-slate-900 text-amber-300 font-extrabold text-sm cursor-pointer">
+        Awesome! Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN STAGE ==================== -->
+  <main class="stage">
+
+    <!-- LEFT: SNOW GLOBE -->
+    <section class="globe-stage" id="globeStage">
+      <div class="globe-sphere-wrap" id="globeSphere">
+        <div class="globe-sky-inner"></div>
+        <canvas id="globeWeatherCanvas"></canvas>
+
+        <svg class="globe-scene-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="snowHillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+            <linearGradient id="greenTreeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/>
+            </linearGradient>
+            <linearGradient id="pinkTreeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff4db8"/><stop offset="100%" stop-color="#db2777"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Item 5 Click Zone -->
+          <rect x="0" y="0" width="420" height="250" fill="transparent" class="clickable-item" data-toggle="5">
+            <title>Click to fix Weather! (Key 5)</title>
+          </rect>
+
+          <!-- Snowy Hills -->
+          <path d="M 0 326 Q 115 290 218 312 Q 320 286 420 322 L 420 420 L 0 420 Z" fill="url(#snowHillGrad)" />
+          <path d="M 10 344 Q 155 314 295 338 Q 360 324 415 344 L 420 420 L 0 420 Z" fill="#f0f9ff" opacity="0.88" />
+
+          <!-- 4. CRAZY HOUSE -->
+          <g id="house-group" class="clickable-item mixed" data-toggle="4">
+            <title>Click to fix the House! (Key 4)</title>
+            <rect x="318" y="214" width="17" height="30" rx="2" fill="#7c2d12"/>
+            <g id="house-cactus" class="swap-layer swap-visible">
+              <rect x="322" y="176" width="10" height="38" rx="5" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <path d="M 322 196 L 312 196 L 312 184" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 332 192 L 342 192 L 342 181" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="327" cy="175" r="4" fill="#f43f5e"/>
+            </g>
+            <g class="chimney-smoke">
+              <circle cx="326" cy="202" r="6" fill="#ffffff"/>
+              <circle cx="334" cy="189" r="8" fill="#ffffff"/>
+              <circle cx="328" cy="176" r="5.5" fill="#ffffff"/>
+            </g>
+            <rect x="266" y="248" width="80" height="60" rx="4" fill="#b4693e" stroke="#6b3416" stroke-width="2.2"/>
+            <rect x="298" y="274" width="18" height="34" rx="8" fill="#5c2b12"/>
+            <circle cx="311" cy="292" r="2.2" fill="#fde047"/>
+            <rect class="house-win" x="274" y="262" width="16" height="16" rx="2" stroke="#5c2b12" stroke-width="2"/>
+            <rect class="house-win" x="322" y="262" width="16" height="16" rx="2" stroke="#5c2b12" stroke-width="2"/>
+            <polygon points="256,252 306,210 356,252" fill="#dc2626" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 256 252 Q 280 242 306 212 Q 332 242 356 252" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+          </g>
+
+          <!-- 1. CHRISTMAS TREE -->
+          <g id="tree-hit" class="clickable-item" data-toggle="1">
+            <title>Click to fix the Tree! (Key 1)</title>
+            <rect x="116" y="294" width="24" height="30" rx="3" fill="#6b3e26"/>
+            <g id="tree-mixed" class="swap-layer swap-visible">
+              <polygon points="128,205 64,298 192,298" fill="url(#pinkTreeGrad)" stroke="#9d174d" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="128,166 76,252 180,252" fill="url(#pinkTreeGrad)" stroke="#9d174d" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="128,132 90,206 166,206" fill="url(#pinkTreeGrad)" stroke="#9d174d" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="102" cy="276" r="6" fill="#fde047"/><circle cx="154" cy="280" r="6.5" fill="#fde047"/>
+              <circle cx="128" cy="242" r="6" fill="#fde047"/><circle cx="105" cy="222" r="5" fill="#fde047"/>
+              <circle cx="146" cy="192" r="5" fill="#fde047"/><circle cx="122" cy="166" r="4.5" fill="#fde047"/>
+              <path d="M 94 252 Q 108 268 122 256 Q 108 258 94 252 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>
+              <path d="M 140 224 Q 155 238 168 226 Q 154 228 140 224 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>
+              <path d="M 110 184 Q 124 196 136 184 Q 123 187 110 184 Z" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>
+              <g transform="translate(142, 260) rotate(14)">
+                <path d="M 0 0 L 8 0 L 8 15 L 16 15 Q 18 22 10 22 L 0 22 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+                <line x1="0" y1="6" x2="8" y2="6" stroke="#ffffff" stroke-width="2.5"/>
+                <line x1="0" y1="12" x2="8" y2="12" stroke="#ffffff" stroke-width="2.5"/>
+              </g>
+              <g transform="translate(96, 200) rotate(-15)">
+                <path d="M 0 0 L 8 0 L 8 14 L 15 14 Q 17 20 10 20 L 0 20 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>
+                <line x1="0" y1="6" x2="8" y2="6" stroke="#fde047" stroke-width="2.5"/>
+              </g>
+              <g transform="translate(110, 96) rotate(-10)">
+                <path d="M 6 4 L 22 4 L 22 24 L 38 26 Q 42 36 32 37 L 6 37 Z" fill="#78350f" stroke="#451a03" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="4" y="34" width="34" height="4" rx="2" fill="#292524"/>
+                <line x1="16" y1="12" x2="22" y2="12" stroke="#fde68a" stroke-width="2"/>
+                <line x1="16" y1="18" x2="22" y2="18" stroke="#fde68a" stroke-width="2"/>
+              </g>
+            </g>
+
+            <g id="tree-fixed" class="swap-layer swap-hidden">
+              <polygon points="128,205 64,298 192,298" fill="url(#greenTreeGrad)" stroke="#0f4c25" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="128,166 76,252 180,252" fill="url(#greenTreeGrad)" stroke="#0f4c25" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="128,132 90,206 166,206" fill="url(#greenTreeGrad)" stroke="#0f4c25" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M 88 272 Q 128 286 168 272" fill="none" stroke="#fde047" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+              <path d="M 96 228 Q 128 242 160 228" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+              <path d="M 106 186 Q 128 196 150 186" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+              <circle cx="104" cy="278" r="7" fill="#ef4444"/><circle cx="152" cy="280" r="7" fill="#3b82f6"/>
+              <circle cx="128" cy="260" r="6.5" fill="#facc15"/><circle cx="104" cy="236" r="6" fill="#f472b6"/>
+              <circle cx="150" cy="234" r="6.5" fill="#ef4444"/><circle cx="128" cy="212" r="5.5" fill="#38bdf8"/>
+              <circle cx="116" cy="184" r="5.5" fill="#facc15"/><circle cx="142" cy="186" r="5.5" fill="#ef4444"/>
+              <polygon points="128,105 134,119 149,120 137,130 141,144 128,136 115,144 119,130 107,120 122,119"
+                       fill="#ffe066" stroke="#fff9c4" stroke-width="2" filter="drop-shadow(0 0 8px #facc15)"/>
+            </g>
+          </g>
+
+          <!-- 2. SNOWMAN -->
+          <g id="snowman-hit" class="clickable-item" data-toggle="2">
+            <title>Click to swap Carrot & Hat! (Key 2)</title>
+            <circle cx="216" cy="304" r="25" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <path d="M 198 272 L 176 258 M 234 272 L 256 258" stroke="#6b3e26" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="216" cy="270" r="19" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="216" cy="264" r="2.5" fill="#1e293b"/><circle cx="216" cy="274" r="2.5" fill="#1e293b"/>
+            <rect x="200" y="250" width="32" height="7" rx="3.5" fill="#ef4444"/>
+            <rect x="222" y="254" width="7" height="17" rx="3" fill="#22c55e"/>
+            <circle cx="216" cy="240" r="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="210" cy="236" r="2.3" fill="#1e293b"/><circle cx="222" cy="236" r="2.3" fill="#1e293b"/>
+
+            <g id="sm-mixed" class="swap-layer swap-visible">
+              <path d="M 211 246 Q 216 242 221 246" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+              <g transform="translate(202, 206)">
+                <ellipse cx="14" cy="14" rx="11" ry="7" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                <circle cx="21" cy="7" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                <polygon points="26,6 32,8 26,10" fill="#f97316"/>
+                <circle cx="22" cy="5.5" r="1.4" fill="#1e293b"/>
+              </g>
+            </g>
+
+            <g id="sm-fixed" class="swap-layer swap-hidden">
+              <path d="M 209 245 Q 216 251 223 245" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+              <polygon points="216,238 234,242 216,244" fill="#f97316" stroke="#c2410c" stroke-width="1"/>
+              <rect x="198" y="222" width="36" height="5.5" rx="2.5" fill="#1e293b"/>
+              <rect x="204" y="204" width="24" height="19" rx="2.5" fill="#1e293b"/>
+              <rect x="204" y="218" width="24" height="4.5" fill="#ef4444"/>
+            </g>
+          </g>
+
+          <!-- 3. BEACH PENGUINS -->
+          <g id="penguins-hit" class="clickable-item" data-toggle="3">
+            <title>Click to fix the Beach Penguins! (Key 3)</title>
+            <g id="penguins-mixed" class="swap-layer swap-visible">
+              <polygon points="154,344 266,344 278,364 142,364" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+              <line x1="178" y1="344" x2="170" y2="364" stroke="#ec4899" stroke-width="8"/>
+              <line x1="216" y1="344" x2="216" y2="364" stroke="#38bdf8" stroke-width="8"/>
+              <line x1="252" y1="344" x2="260" y2="364" stroke="#ec4899" stroke-width="8"/>
+              <line x1="252" y1="350" x2="256" y2="294" stroke="#92400e" stroke-width="3"/>
+              <path d="M 224 300 Q 256 274 288 300 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+              <path d="M 240 299 Q 256 280 272 299 Z" fill="#ffffff"/>
+              <g transform="translate(168, 304)">
+                <ellipse cx="18" cy="28" rx="14" ry="18" fill="#1e293b"/>
+                <ellipse cx="18" cy="30" rx="9" ry="13" fill="#ffffff"/>
+                <circle cx="18" cy="12" r="11" fill="#1e293b"/>
+                <polygon points="15,15 21,15 18,20" fill="#f97316"/>
+                <rect x="8" y="8" width="9" height="6" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+                <rect x="19" y="8" width="9" height="6" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+                <line x1="17" y1="10" x2="19" y2="10" stroke="#38bdf8" stroke-width="1.5"/>
+                <ellipse cx="18" cy="34" rx="19" ry="8" fill="none" stroke="#f472b6" stroke-width="7"/>
+                <ellipse cx="18" cy="34" rx="19" ry="8" fill="none" stroke="#fbcfe8" stroke-width="2" stroke-dasharray="6 8"/>
+              </g>
+              <g transform="translate(214, 310)">
+                <ellipse cx="16" cy="24" rx="13" ry="16" fill="#1e293b"/>
+                <ellipse cx="16" cy="26" rx="8.5" ry="11" fill="#ffffff"/>
+                <circle cx="16" cy="10" r="10" fill="#1e293b"/>
+                <polygon points="13,13 19,13 16,18" fill="#f97316"/>
+                <rect x="7" y="6" width="8" height="5.5" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
+                <rect x="17" y="6" width="8" height="5.5" rx="2" fill="#0f172a" stroke="#facc15" stroke-width="1.2"/>
+                <line x1="15" y1="8" x2="17" y2="8" stroke="#facc15" stroke-width="1.5"/>
+              </g>
+            </g>
+
+            <g id="penguins-fixed" class="swap-layer swap-hidden">
+              <g class="penguin-happy" transform="translate(162, 306)">
+                <ellipse cx="18" cy="28" rx="14" ry="18" fill="#1e293b"/>
+                <ellipse cx="18" cy="30" rx="9" ry="13" fill="#ffffff"/>
+                <circle cx="18" cy="12" r="11" fill="#1e293b"/>
+                <circle cx="14" cy="11" r="2" fill="#ffffff"/><circle cx="22" cy="11" r="2" fill="#ffffff"/>
+                <polygon points="15,14 21,14 18,19" fill="#f97316"/>
+                <path d="M 8 8 Q 18 -6 28 8 Z" fill="#38bdf8"/>
+                <rect x="7" y="6" width="22" height="4" rx="2" fill="#ffffff"/>
+                <circle cx="18" cy="-1" r="4" fill="#ffffff"/>
+                <rect x="9" y="19" width="18" height="5" rx="2.5" fill="#ef4444"/>
+                <ellipse cx="12" cy="45" rx="5" ry="3" fill="#f97316"/><ellipse cx="24" cy="45" rx="5" ry="3" fill="#f97316"/>
+              </g>
+              <g class="penguin-happy" style="animation-delay:0.4s" transform="translate(216, 310)">
+                <ellipse cx="16" cy="24" rx="13" ry="16" fill="#1e293b"/>
+                <ellipse cx="16" cy="26" rx="8.5" ry="11" fill="#ffffff"/>
+                <circle cx="16" cy="10" r="10" fill="#1e293b"/>
+                <circle cx="12" cy="9" r="1.9" fill="#ffffff"/><circle cx="20" cy="9" r="1.9" fill="#ffffff"/>
+                <polygon points="13,12 19,12 16,17" fill="#f97316"/>
+                <path d="M 7 6 Q 16 -7 25 6 Z" fill="#ef4444"/>
+                <rect x="6" y="4" width="20" height="4" rx="2" fill="#fde047"/>
+                <circle cx="16" cy="-2" r="3.5" fill="#fde047"/>
+                <rect x="8" y="17" width="16" height="4.5" rx="2" fill="#22c55e"/>
+                <ellipse cx="11" cy="39" rx="4.5" ry="2.8" fill="#f97316"/><ellipse cx="21" cy="39" rx="4.5" ry="2.8" fill="#f97316"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <div class="globe-glass"></div>
+      </div>
+
+      <!-- Ornate Wooden Base with 6 Golden Stars -->
+      <svg class="globe-base-svg" viewBox="0 0 380 105" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="woodBaseGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#472614"/><stop offset="28%" stop-color="#7c4728"/>
+            <stop offset="52%" stop-color="#945733"/><stop offset="76%" stop-color="#6e3e22"/><stop offset="100%" stop-color="#3d1f10"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="190" cy="18" rx="134" ry="16" fill="#5c331b" stroke="#a66c44" stroke-width="2"/>
+        <path d="M 56 18 L 32 82 Q 190 106 348 82 L 324 18 Q 190 38 56 18 Z" fill="url(#woodBaseGrad)" stroke="#33180a" stroke-width="2"/>
+        <path d="M 42 75 Q 190 96 338 75" fill="none" stroke="#d4a359" stroke-width="2.5" opacity="0.7"/>
+        <path d="M 54 28 Q 190 48 326 28" fill="none" stroke="#2c180c" stroke-width="2"/>
+        <g>
+          <circle class="base-bulb" cx="72" cy="31" r="4.5" fill="#ffe066" style="color:#ffe066"/>
+          <circle class="base-bulb" cx="110" cy="36" r="4.5" fill="#ff6b6b" style="color:#ff6b6b"/>
+          <circle class="base-bulb" cx="150" cy="39" r="4.5" fill="#4ade80" style="color:#4ade80"/>
+          <circle class="base-bulb" cx="190" cy="40" r="4.5" fill="#60a5fa" style="color:#60a5fa"/>
+          <circle class="base-bulb" cx="230" cy="39" r="4.5" fill="#ffe066" style="color:#ffe066"/>
+          <circle class="base-bulb" cx="270" cy="36" r="4.5" fill="#f472b6" style="color:#f472b6"/>
+          <circle class="base-bulb" cx="308" cy="31" r="4.5" fill="#4ade80" style="color:#4ade80"/>
+        </g>
+        <rect x="86" y="48" width="208" height="32" rx="12" fill="#2c180e" stroke="#c7954c" stroke-width="2"/>
+        <g>
+          <polygon id="pstar-1" class="base-star" points="112,56 114.5,61.5 120.5,62 116,66 117.3,72 112,68.8 106.7,72 108,66 103.5,62 109.5,61.5"/>
+          <polygon id="pstar-2" class="base-star" points="143,56 145.5,61.5 151.5,62 147,66 148.3,72 143,68.8 137.7,72 139,66 134.5,62 140.5,61.5"/>
+          <polygon id="pstar-3" class="base-star" points="174,56 176.5,61.5 182.5,62 178,66 179.3,72 174,68.8 168.7,72 170,66 165.5,62 171.5,61.5"/>
+          <polygon id="pstar-4" class="base-star" points="205,56 207.5,61.5 213.5,62 209,66 210.3,72 205,68.8 199.7,72 201,66 196.5,62 202.5,61.5"/>
+          <polygon id="pstar-5" class="base-star" points="236,56 238.5,61.5 244.5,62 240,66 241.3,72 236,68.8 230.7,72 232,66 227.5,62 233.5,61.5"/>
+          <polygon id="pstar-6" class="base-star" points="267,56 269.5,61.5 275.5,62 271,66 272.3,72 267,68.8 261.7,72 263,66 258.5,62 264.5,61.5"/>
+        </g>
+      </svg>
+    </section>
+
+    <!-- RIGHT: FLUFF THE MONSTER (Redesigned to match 3D Video: Turquoise + Lilac Spots + Long Floppy Ears + Amber Eyes) -->
+    <section class="monster-stage">
+      <div class="speech-bubble" id="speechBubble">Uh-oh! Everything is mixed up! 🥕</div>
+
+      <div class="monster-wrap" id="monsterWrap" title="Click Fluff! (Or click his Carrot/Hat to swap!)">
+        <svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="fluffBodyGrad" cx="45%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#a5f3fc"/>
+              <stop offset="48%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </radialGradient>
+            <radialGradient id="fluffBellyGrad" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </radialGradient>
+            <radialGradient id="amberEye" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="55%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Long Floppy Ears (Behind Head) -->
+          <g id="f-ear-l">
+            <path d="M 76 92 C 36 96 14 148 26 196 C 34 220 56 218 64 190 C 72 162 78 124 84 102 Z"
+                  fill="url(#fluffBodyGrad)" stroke="#0369a1" stroke-width="2.5"/>
+            <path d="M 66 112 C 44 120 30 156 38 188 C 43 200 54 196 58 178 C 63 158 67 132 70 116 Z"
+                  fill="#fda4af" opacity="0.85"/>
+          </g>
+          <g id="f-ear-r">
+            <path d="M 204 92 C 244 96 266 148 254 196 C 246 220 224 218 216 190 C 208 162 202 124 196 102 Z"
+                  fill="url(#fluffBodyGrad)" stroke="#0369a1" stroke-width="2.5"/>
+            <path d="M 214 112 C 236 120 250 156 242 188 C 237 200 226 196 222 178 C 217 158 213 132 210 116 Z"
+                  fill="#fda4af" opacity="0.85"/>
+          </g>
+
+          <!-- Fluffy Feet -->
+          <ellipse cx="105" cy="272" rx="28" ry="15" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+          <ellipse cx="175" cy="272" rx="28" ry="15" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+
+          <!-- Fluffy Arms -->
+          <g id="f-arm-l">
+            <path d="M 74 176 Q 36 194 46 224 Q 58 236 78 216 Z" fill="url(#fluffBodyGrad)" stroke="#0369a1" stroke-width="2.2"/>
+          </g>
+          <g id="f-arm-r">
+            <path d="M 206 176 Q 244 194 234 224 Q 222 236 202 216 Z" fill="url(#fluffBodyGrad)" stroke="#0369a1" stroke-width="2.2"/>
+          </g>
+
+          <!-- Main Fluffy Pear-Shaped Body + Fur Tuft on Top -->
+          <path d="M 140 52
+                   C 150 42 162 46 158 58
+                   C 188 64 206 88 210 118
+                   C 220 144 222 176 212 208
+                   C 214 240 194 268 164 274
+                   C 148 278 132 278 116 274
+                   C 86 268 66 240 68 208
+                   C 58 176 60 144 70 118
+                   C 74 88 92 64 122 58
+                   C 118 46 130 42 140 52 Z"
+                fill="url(#fluffBodyGrad)" stroke="#0369a1" stroke-width="2.5"/>
+
+          <!-- Signature Lilac / Purple Fur Spots -->
+          <ellipse cx="96" cy="88" rx="16" ry="11" transform="rotate(-22 96 88)" fill="#c084fc" opacity="0.62"/>
+          <ellipse cx="188" cy="96" rx="13" ry="9" transform="rotate(24 188 96)" fill="#a855f7" opacity="0.52"/>
+          <circle cx="82" cy="186" r="12" fill="#c084fc" opacity="0.5"/>
+          <circle cx="198" cy="202" r="14" fill="#a855f7" opacity="0.46"/>
+          <circle cx="192" cy="164" r="7" fill="#d8b4fe" opacity="0.58"/>
+
+          <!-- Soft Light Belly -->
+          <ellipse cx="140" cy="222" rx="46" ry="38" fill="url(#fluffBellyGrad)" opacity="0.88"/>
+
+          <!-- Rosy Cheeks -->
+          <ellipse cx="92" cy="148" rx="14" ry="8" fill="#fb7185" opacity="0.52"/>
+          <ellipse cx="188" cy="148" rx="14" ry="8" fill="#fb7185" opacity="0.52"/>
+
+          <!-- Big Expressive Amber Eyes -->
+          <g class="monster-eyes">
+            <ellipse cx="112" cy="126" rx="19" ry="21" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.2"/>
+            <ellipse cx="168" cy="126" rx="19" ry="21" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.2"/>
+
+            <!-- Normal Amber Pupils -->
+            <g id="fluff-pupils-normal" style="display:none;">
+              <circle cx="114" cy="128" r="12.5" fill="url(#amberEye)"/>
+              <circle cx="114" cy="128" r="6.5" fill="#1e1b4b"/>
+              <circle cx="109" cy="121" r="4.5" fill="#ffffff"/>
+              <circle cx="119" cy="133" r="2" fill="#ffffff"/>
+
+              <circle cx="166" cy="128" r="12.5" fill="url(#amberEye)"/>
+              <circle cx="166" cy="128" r="6.5" fill="#1e1b4b"/>
+              <circle cx="161" cy="121" r="4.5" fill="#ffffff"/>
+              <circle cx="171" cy="133" r="2" fill="#ffffff"/>
+            </g>
+
+            <!-- Cross-eyed when Carrot is on his nose -->
+            <g id="fluff-pupils-cross">
+              <circle cx="122" cy="131" r="11.5" fill="url(#amberEye)"/>
+              <circle cx="122" cy="131" r="6" fill="#1e1b4b"/>
+              <circle cx="118" cy="125" r="4" fill="#ffffff"/>
+
+              <circle cx="158" cy="131" r="11.5" fill="url(#amberEye)"/>
+              <circle cx="158" cy="131" r="6" fill="#1e1b4b"/>
+              <circle cx="154" cy="125" r="4" fill="#ffffff"/>
+            </g>
+          </g>
+
+          <!-- Cute Lilac Nose -->
+          <ellipse cx="140" cy="144" rx="8" ry="5.5" fill="#9333ea" opacity="0.88"/>
+          <ellipse cx="138" cy="142.5" rx="2.8" ry="1.5" fill="#f3e8ff" opacity="0.8"/>
+
+          <!-- Mouths -->
+          <g id="fluff-mouth-confused">
+            <path d="M 127 166 Q 140 157 153 166" fill="none" stroke="#1e1b4b" stroke-width="3.6" stroke-linecap="round"/>
+          </g>
+          <g id="fluff-mouth-happy" style="display:none;">
+            <path d="M 118 158 Q 140 180 162 158 Z" fill="#312e81" stroke="#1e1b4b" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="127,159 133,159 130,165" fill="#ffffff"/>
+            <path d="M 131 170 Q 140 175 149 170" fill="none" stroke="#fb7185" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <g id="fluff-mouth-talk" style="display:none;">
+            <ellipse cx="140" cy="166" rx="15" ry="13" fill="#312e81" stroke="#1e1b4b" stroke-width="2"/>
+            <ellipse cx="140" cy="172" rx="9" ry="5.5" fill="#fb7185"/>
+          </g>
+
+          <!-- ITEM 2 MIXED-UP ON FLUFF: Snowman's Carrot + Top Hat -->
+          <g id="fluff-swap-items" class="clickable-item swap-layer swap-visible" data-toggle="2">
+            <title>Click to return Carrot & Hat to Snowman! (Key 2)</title>
+            <g transform="translate(118, 12) rotate(14)">
+              <rect x="0" y="34" width="66" height="9" rx="4" fill="#1e293b"/>
+              <rect x="11" y="2" width="44" height="34" rx="4" fill="#1e293b"/>
+              <rect x="11" y="26" width="44" height="7" fill="#ef4444"/>
+            </g>
+            <g transform="translate(138, 136)">
+              <polygon points="0,0 58,13 0,17" fill="#f97316" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="16" y1="5" x2="15" y2="12" stroke="#c2410c" stroke-width="1.8"/>
+              <line x1="30" y1="8" x2="29" y2="14" stroke="#c2410c" stroke-width="1.8"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SLIM TEACHER CONTROL BAR (100% ENGLISH) ==================== -->
+  <nav class="teacher-bar" aria-label="Teacher Controls">
+    <button class="t-btn" id="btnCall" title="Show Incoming Call Screen (Key C)">📞 Call</button>
+    <button class="t-btn btn-mixup" id="btnMixUp" title="Shake & Mix Up All! (Key M)">🌀 Mix Up (M)</button>
+    <button class="t-btn btn-fixall" id="btnFixAll" title="Quickly Fix All 6">✅ Fix All</button>
+
+    <div class="bar-sep"></div>
+
+    <button class="t-btn item-mixed" id="btn-1" data-toggle="1">1 🎄 Tree</button>
+    <button class="t-btn item-mixed" id="btn-2" data-toggle="2">2 ⛄ Swap</button>
+    <button class="t-btn item-mixed" id="btn-3" data-toggle="3">3 🐧 Penguins</button>
+    <button class="t-btn item-mixed" id="btn-4" data-toggle="4">4 🏠 House</button>
+    <button class="t-btn item-mixed" id="btn-5" data-toggle="5">5 ❄️ Snow</button>
+    <button class="t-btn item-mixed" id="btn-6" data-toggle="6">6 ✨ Sky</button>
+
+    <div class="bar-sep"></div>
+
+    <button class="t-btn" id="btnPuppet" title="Hold SPACEBAR to move Fluff's mouth while you speak!">🗣️ Space: Talk</button>
+    <button class="t-btn" id="btnMedals" title="Award Personalized Medals to Students">🏅 Medals</button>
+    <button class="t-btn btn-party" id="btnParty" title="Party Disco & Fireworks! (Key P)">🎆 Party (P)</button>
+    <button class="t-btn" id="btnVoice" title="Toggle English Auto-Voice">💬 Voice: ON</button>
+    <button class="t-btn" id="btnSound" title="Toggle Sound Effects">🔊</button>
+    <button class="t-btn" id="btnHelp" title="Teacher Shortcuts & Zoom Tips">❓</button>
+  </nav>
+
+  <!-- ==================== STUDENT MEDALS MODAL ==================== -->
+  <div class="modal-backdrop" id="medalsModal">
+    <div class="modal-card">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-extrabold text-amber-300">🏅 Student Medals (4 Kids)</h2>
+        <button id="closeMedals" class="text-white/70 hover:text-white text-2xl leading-none px-2">&times;</button>
+      </div>
+      <p class="text-xs text-indigo-200 mb-3">Enter your students' names below, then click <b>Award!</b> to celebrate each child on screen.</p>
+      <div class="space-y-2 mb-4" id="studentList">
+        <!-- Populated by JS -->
+      </div>
+      <div class="text-right">
+        <button id="closeMedalsBtn" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ENGLISH HELP MODAL ==================== -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-card">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-extrabold text-amber-300">✨ Teacher Guide & Shortcuts</h2>
+        <button id="closeHelp" class="text-white/70 hover:text-white text-2xl leading-none px-2">&times;</button>
+      </div>
+      <p class="text-sm text-indigo-100/90 mb-3 leading-relaxed">
+        Click directly on any <b>silly mix-up on screen</b> or press keys <b>1–6</b> to fix/mix it in real time.
+      </p>
+      <ul class="space-y-2 text-sm text-white/90 mb-4">
+        <li><span class="kbd">1</span> – <span class="kbd">6</span> — Fix / Mix Up each scene item.</li>
+        <li><span class="kbd">Space</span> (hold) — <b>Puppet Mode:</b> Fluff moves his mouth while you speak.</li>
+        <li><span class="kbd">M</span> — Shake the snow globe & Mix Up all 6 items.</li>
+        <li><span class="kbd">P</span> — <b>Party Mode:</b> Disco lights, fireworks, music & dancing.</li>
+        <li><span class="kbd">C</span> — Re-open the <b>Incoming Video Call</b> screen.</li>
+        <li>💡 <b>Zoom Tip:</b> Check <i>Share Sound</i> and optionally use <i>Portion of Screen</i> to hide this bottom bar.</li>
+      </ul>
+      <div class="text-right">
+        <button id="closeHelpBtn" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. UPGRADED WEB AUDIO + ENGLISH VOICE ENGINE
+       ========================================================= */
+    const SFX = (() => {
+      let ctx = null;
+      let muted = false;
+      let voiceEnabled = true;
+      let jingleTimer = null;
+      let ringTimer = null;
+
+      function ensure() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(freq, t, dur, type = 'sine', vol = 0.12) {
+        if (muted) return;
+        ensure();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(t);
+        o.stop(t + dur + 0.03);
+      }
+
+      // Lush Magical Bell + Harp Arpeggio
+      function playFix() {
+        if (muted) return;
+        ensure();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+        notes.forEach((f, i) => {
+          const t = now + i * 0.055;
+          tone(f, t, 0.55, 'triangle', 0.13);
+          tone(f * 2, t, 0.3, 'sine', 0.05);
+        });
+      }
+
+      // Whoosh + Boing for Flying Carrot & Hat
+      function playWhoosh() {
+        if (muted) return;
+        ensure();
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(260, now);
+        o.frequency.exponentialRampToValueAtTime(980, now + 0.28);
+        o.frequency.exponentialRampToValueAtTime(420, now + 0.55);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.14, now + 0.15);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.6);
+      }
+
+      // Cute Cartoon Giggle / Squeak
+      function playSqueak() {
+        if (muted) return;
+        ensure();
+        const now = ctx.currentTime;
+        [0, 0.11].forEach((offset, idx) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(440 + idx * 120, now + offset);
+          o.frequency.exponentialRampToValueAtTime(880 + idx * 140, now + offset + 0.08);
+          g.gain.setValueAtTime(0.12, now + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.1);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + offset); o.stop(now + offset + 0.11);
+        });
+      }
+
+      // Mix-Up Shake + Slide Whistle
+      function playMixUp() {
+        if (muted) return;
+        ensure();
+        const now = ctx.currentTime;
+        for (let i = 0; i < 7; i++) {
+          tone(280 + Math.random() * 320, now + i * 0.055, 0.05, 'triangle', 0.07);
+        }
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(820, now + 0.22);
+        o.frequency.exponentialRampToValueAtTime(210, now + 0.52);
+        o.frequency.exponentialRampToValueAtTime(620, now + 0.72);
+        o.frequency.exponentialRampToValueAtTime(170, now + 0.92);
+        g.gain.setValueAtTime(0.15, now + 0.22);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.96);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + 0.22); o.stop(now + 0.98);
+      }
+
+      // Realistic Filtered Noise Firework Pop + Sparkle
+      function playFirework() {
+        if (muted) return;
+        ensure();
+        const now = ctx.currentTime;
+        const bufferSize = ctx.sampleRate * 0.28;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.06));
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(750, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        noise.start(now);
+        tone(1200 + Math.random() * 500, now + 0.03, 0.22, 'sine', 0.05);
+      }
+
+      // Fanfare for Student Medal
+      function playFanfare() {
+        if (muted) return;
+        ensure();
+        const now = ctx.currentTime;
+        const seq = [
+          [523.25, 0, 0.16], [659.25, 0.14, 0.16], [783.99, 0.28, 0.16], [1046.5, 0.42, 0.55]
+        ];
+        seq.forEach(([f, off, dur]) => {
+          tone(f, now + off, dur, 'triangle', 0.16);
+          tone(f * 0.5, now + off, dur, 'sine', 0.08);
+        });
+      }
+
+      // Incoming Call Ringtone
+      function startRing() {
+        stopRing();
+        ringTimer = setInterval(() => {
+          if (muted || !ctx || ctx.state !== 'running') return;
+          const now = ctx.currentTime;
+          tone(659.25, now, 0.18, 'sine', 0.09);
+          tone(880, now + 0.16, 0.22, 'sine', 0.09);
+          tone(1046.5, now + 0.32, 0.28, 'sine', 0.08);
+        }, 1800);
+      }
+      function stopRing() { if (ringTimer) { clearInterval(ringTimer); ringTimer = null; } }
+
+      // Cheerful Holiday Music Box Jingle
+      const melody = [
+        659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0,
+        659.25, 783.99, 523.25, 587.33, 659.25, 0, 0, 0,
+        698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25,
+        659.25, 587.33, 587.33, 659.25, 587.33, 0, 783.99, 0
+      ];
+      function startJingle() {
+        stopJingle(); ensure();
+        let step = 0;
+        jingleTimer = setInterval(() => {
+          if (muted) return;
+          const f = melody[step % melody.length];
+          if (f > 0) {
+            tone(f, ctx.currentTime, 0.26, 'triangle', 0.085);
+            tone(f * 0.5, ctx.currentTime, 0.22, 'sine', 0.045);
+          }
+          step++;
+        }, 210);
+      }
+      function stopJingle() { if (jingleTimer) { clearInterval(jingleTimer); jingleTimer = null; } }
+
+      // Optional 100% English Speech Synthesis for Fluff
+      function speak(text) {
+        if (muted || !voiceEnabled || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/[^\w\s!?.,']/g, '');
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'en-US';
+        u.pitch = 1.45; // Cute friendly monster pitch
+        u.rate = 1.05;
+        window.speechSynthesis.speak(u);
+      }
+
+      function toggleMute() { muted = !muted; if (muted && 'speechSynthesis' in window) window.speechSynthesis.cancel(); return muted; }
+      function toggleVoice() { voiceEnabled = !voiceEnabled; if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel(); return voiceEnabled; }
+
+      return { ensure, playFix, playWhoosh, playSqueak, playMixUp, playFirework, playFanfare, startRing, stopRing, startJingle, stopJingle, speak, toggleMute, toggleVoice };
+    })();
+
+    /* =========================================================
+       2. STATE & VISUAL CONTROLS
+       ========================================================= */
+    const fixed = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false };
+    let partyOn = false;
+    let isTalking = false;
+
+    const phrases = {
+      1: { fixed: "Yay! A green tree and a gold star! 🎄⭐", mixed: "Haha! A pink banana tree?! 🍌" },
+      2: { fixed: "Phew! My nose is back! Thank you! ⛄✨", mixed: "Wait... a carrot on MY nose?! 🥕" },
+      3: { fixed: "Brrr! Cozy winter penguins! 🐧❄️", mixed: "Beach penguins?! No way! 😎" },
+      4: { fixed: "Awesome! A warm, cozy house! 🏠💛", mixed: "Whoa! Upside-down cactus house! 🌵" },
+      5: { fixed: "Look! Soft magic winter snow! ❄️✨", mixed: "Floating ducks and candy?! 🦆" },
+      6: { fixed: "Wow! Northern Lights! So pretty! ✨🌌", mixed: "Summer sun in winter?! ☀️" }
+    };
+
+    const speechBubble = document.getElementById('speechBubble');
+    const monsterWrap = document.getElementById('monsterWrap');
+    const globeStage = document.getElementById('globeStage');
+    const partyBanner = document.getElementById('partyBanner');
+    const flyingSwap = document.getElementById('flyingSwap');
+    const callOverlay = document.getElementById('callOverlay');
+
+    function say(text, shouldSpeak = true) {
+      speechBubble.textContent = text;
+      speechBubble.classList.remove('pop');
+      void speechBubble.offsetWidth;
+      speechBubble.classList.add('pop');
+      if (shouldSpeak) SFX.speak(text);
+    }
+
+    function bounceFluff() {
+      monsterWrap.classList.remove('bounce');
+      void monsterWrap.offsetWidth;
+      monsterWrap.classList.add('bounce');
+    }
+
+    function swapLayers(mixedId, fixedId, isFixed) {
+      const mEl = document.getElementById(mixedId);
+      const fEl = document.getElementById(fixedId);
+      if (mEl) { mEl.classList.toggle('swap-visible', !isFixed); mEl.classList.toggle('swap-hidden', isFixed); }
+      if (fEl) { fEl.classList.toggle('swap-visible', isFixed); fEl.classList.toggle('swap-hidden', !isFixed); }
+    }
+
+    function updateFluffFace() {
+      const noseFixed = fixed[2];
+      document.getElementById('fluff-pupils-normal').style.display = noseFixed ? 'block' : 'none';
+      document.getElementById('fluff-pupils-cross').style.display = noseFixed ? 'none' : 'block';
+
+      const mTalk = document.getElementById('fluff-mouth-talk');
+      const mHappy = document.getElementById('fluff-mouth-happy');
+      const mConfused = document.getElementById('fluff-mouth-confused');
+
+      if (isTalking) {
+        mTalk.style.display = 'block'; mHappy.style.display = 'none'; mConfused.style.display = 'none';
+      } else {
+        mTalk.style.display = 'none';
+        const anyFixed = Object.values(fixed).some(Boolean);
+        mHappy.style.display = (noseFixed && anyFixed) || partyOn ? 'block' : 'none';
+        mConfused.style.display = (noseFixed && anyFixed) || partyOn ? 'none' : 'block';
+      }
+      monsterWrap.classList.toggle('arms-up', partyOn);
+    }
+
+    function animateCarrotHatFly(toSnowman) {
+      SFX.playWhoosh();
+      const fluffRect = monsterWrap.getBoundingClientRect();
+      const smRect = document.getElementById('snowman-hit').getBoundingClientRect();
+      const startX = toSnowman ? fluffRect.left + fluffRect.width * 0.45 : smRect.left + smRect.width * 0.3;
+      const startY = toSnowman ? fluffRect.top + fluffRect.height * 0.25 : smRect.top;
+      const endX = toSnowman ? smRect.left + smRect.width * 0.3 : fluffRect.left + fluffRect.width * 0.45;
+      const endY = toSnowman ? smRect.top : fluffRect.top + fluffRect.height * 0.25;
+
+      flyingSwap.style.transition = 'none';
+      flyingSwap.style.left = startX + 'px'; flyingSwap.style.top = startY + 'px';
+      flyingSwap.style.transform = 'scale(1) rotate(0deg)'; flyingSwap.style.opacity = '1';
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        flyingSwap.style.transition = 'left 0.65s cubic-bezier(0.34, 1.35, 0.64, 1), top 0.65s cubic-bezier(0.34, 1.35, 0.64, 1), transform 0.65s ease, opacity 0.2s ease';
+        flyingSwap.style.left = endX + 'px'; flyingSwap.style.top = endY + 'px';
+        flyingSwap.style.transform = 'scale(0.65) rotate(360deg)';
+      }));
+      setTimeout(() => { flyingSwap.style.opacity = '0'; }, 660);
+    }
+
+    function setItem(num, val, silent = false) {
+      const prev = fixed[num];
+      fixed[num] = val;
+
+      const btn = document.getElementById(`btn-${num}`);
+      const star = document.getElementById(`pstar-${num}`);
+      if (btn) { btn.classList.toggle('item-fixed', val); btn.classList.toggle('item-mixed', !val); }
+      if (star) star.classList.toggle('lit', val);
+
+      if (num === 1) swapLayers('tree-mixed', 'tree-fixed', val);
+      else if (num === 2) {
+        if (!silent && prev !== val) animateCarrotHatFly(val);
+        swapLayers('sm-mixed', 'sm-fixed', val);
+        const fluffSwap = document.getElementById('fluff-swap-items');
+        fluffSwap.classList.toggle('swap-visible', !val);
+        fluffSwap.classList.toggle('swap-hidden', val);
+      } else if (num === 3) swapLayers('penguins-mixed', 'penguins-fixed', val);
+      else if (num === 4) {
+        const house = document.getElementById('house-group');
+        house.classList.toggle('fixed', val); house.classList.toggle('mixed', !val);
+        const cactus = document.getElementById('house-cactus');
+        cactus.classList.toggle('swap-visible', !val); cactus.classList.toggle('swap-hidden', val);
+      } else if (num === 6) {
+        document.body.classList.toggle('sky-fixed', val);
+        document.body.classList.toggle('sky-mixed', !val);
+      }
+
+      if (!silent) {
+        if (val) {
+          SFX.playFix(); bounceFluff();
+          const rect = document.getElementById('globeSphere').getBoundingClientRect();
+          spawnBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, 26);
+          say(phrases[num].fixed);
+        } else {
+          SFX.playSqueak();
+          say(phrases[num].mixed);
+          if (partyOn) setParty(false);
+        }
+        if (val && [1, 2, 3, 4, 5, 6].every(k => fixed[k])) setTimeout(() => setParty(true), 500);
+      }
+      updateFluffFace();
+    }
+
+    function toggleItem(num) { setItem(num, !fixed[num], false); }
+
+    function mixUpAll() {
+      setParty(false);
+      [1, 2, 3, 4, 5, 6].forEach(n => setItem(n, false, true));
+      globeStage.classList.remove('shaking'); void globeStage.offsetWidth; globeStage.classList.add('shaking');
+      SFX.playMixUp();
+      say("Oops! Everything is mixed up! Can you help me? 🌀");
+      updateFluffFace();
+    }
+
+    function fixAll() {
+      [1, 2, 3, 4, 5, 6].forEach(n => setItem(n, true, true));
+      SFX.playFix(); bounceFluff(); setParty(true);
+    }
+
+    function setParty(active) {
+      partyOn = active;
+      document.body.classList.toggle('party-mode', active);
+      partyBanner.classList.toggle('show', active);
+      updateFluffFace();
+      if (active) {
+        say("Happy New Year! Let's dance! 🎉");
+        SFX.startJingle(); launchFireworks(); spawnConfetti(90);
+      } else SFX.stopJingle();
+    }
+
+    /* =========================================================
+       3. INCOMING CALL & STUDENT MEDALS
+       ========================================================= */
+    document.getElementById('btnAnswerCall').addEventListener('click', () => {
+      SFX.ensure();
+      SFX.stopRing();
+      SFX.playFix();
+      callOverlay.classList.add('hidden-call');
+      bounceFluff();
+      say("Hello friends! I'm Fluff! Look! Everything is mixed up! Can you help me?");
+    });
+
+    document.getElementById('btnCall').addEventListener('click', () => {
+      callOverlay.classList.remove('hidden-call');
+      SFX.startRing();
+    });
+
+    // Student Medals (Saved in localStorage)
+    const defaultStudents = ['Alex', 'Mia', 'Leo', 'Sofia'];
+    let students = JSON.parse(localStorage.getItem('fluff_students') || 'null') || defaultStudents;
+    const studentListEl = document.getElementById('studentList');
+    const medalsModal = document.getElementById('medalsModal');
+    const medalStage = document.getElementById('medalStage');
+
+    function renderStudentInputs() {
+      studentListEl.innerHTML = '';
+      students.forEach((name, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        row.innerHTML = `
+          <input type="text" value="${name}" data-idx="${idx}"
+            class="flex-1 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white font-bold text-sm focus:outline-none focus:border-amber-300" />
+          <button data-award="${idx}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm cursor-pointer">
+            🏅 Award!
+          </button>
+        `;
+        studentListEl.appendChild(row);
+      });
+
+      studentListEl.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          students[Number(e.target.dataset.idx)] = e.target.value;
+          localStorage.setItem('fluff_students', JSON.stringify(students));
+        });
+      });
+
+      studentListEl.querySelectorAll('[data-award]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const winner = students[Number(btn.dataset.award)] || 'Super Star';
+          medalsModal.classList.remove('open');
+          document.getElementById('medalWinnerName').textContent = winner + '!';
+          medalStage.classList.add('show');
+          SFX.playFanfare();
+          spawnConfetti(80);
+          launchFireworks();
+          SFX.speak(`Congratulations ${winner}! You are a Super Winter Hero!`);
+        });
+      });
+    }
+
+    document.getElementById('btnMedals').addEventListener('click', () => { renderStudentInputs(); medalsModal.classList.add('open'); });
+    document.getElementById('closeMedals').addEventListener('click', () => medalsModal.classList.remove('open'));
+    document.getElementById('closeMedalsBtn').addEventListener('click', () => medalsModal.classList.remove('open'));
+    document.getElementById('closeMedalDisplay').addEventListener('click', () => medalStage.classList.remove('show'));
+
+    /* =========================================================
+       4. GLOBE WEATHER & FULLSCREEN FX CANVASES
+       ========================================================= */
+    const weatherCanvas = document.getElementById('globeWeatherCanvas');
+    const wCtx = weatherCanvas.getContext('2d');
+    const weatherParticles = Array.from({ length: 58 }, (_, i) => ({
+      x: Math.random() * 420, y: Math.random() * 420,
+      r: 2 + Math.random() * 3.8, speed: 0.55 + Math.random() * 1.15,
+      drift: Math.random() * Math.PI * 2,
+      kind: i % 9 === 0 ? 'duck' : (i % 5 === 0 ? 'candy' : 'bubble'),
+      color: ['#f472b6', '#38bdf8', '#fde047', '#4ade80', '#c084fc'][i % 5]
+    }));
+
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    const sparkles = [], fireworks = [], confetti = [];
+
+    function spawnBurst(x, y, count = 16) {
+      const colors = ['#ffe066', '#ffffff', '#7dd3fc', '#f472b6', '#c084fc'];
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 4.4;
+        sparkles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, size: 2 + Math.random() * 3.5, color: colors[Math.floor(Math.random() * colors.length)] });
+      }
+    }
+
+    function launchFireworks() {
+      const colors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#c77dff', '#ff99c8'];
+      for (let b = 0; b < 4; b++) {
+        setTimeout(() => {
+          SFX.playFirework();
+          const cx = window.innerWidth * (0.2 + Math.random() * 0.65);
+          const cy = window.innerHeight * (0.14 + Math.random() * 0.35);
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          for (let i = 0; i < 38; i++) {
+            const a = (Math.PI * 2 * i) / 38 + Math.random() * 0.15, sp = 2 + Math.random() * 5.2;
+            fireworks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, color, size: 2.3 + Math.random() * 2.2 });
+          }
+        }, b * 290);
+      }
+    }
+
+    function spawnConfetti(count = 75) {
+      const colors = ['#ef4444', '#facc15', '#22c55e', '#38bdf8', '#ec4899', '#a855f7'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * window.innerWidth, y: -20 - Math.random() * 160,
+          vx: (Math.random() - 0.5) * 2.4, vy: 2 + Math.random() * 3.2,
+          rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 9,
+          w: 7 + Math.random() * 6, h: 4 + Math.random() * 4,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function resizeCanvases() {
+      const r = document.getElementById('globeSphere').getBoundingClientRect();
+      weatherCanvas.width = Math.max(200, Math.floor(r.width));
+      weatherCanvas.height = Math.max(200, Math.floor(r.height));
+      fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight;
+    }
+
+    function animate() {
+      const gw = weatherCanvas.width, gh = weatherCanvas.height;
+      wCtx.clearRect(0, 0, gw, gh);
+      const snowMode = fixed[5];
+
+      weatherParticles.forEach(p => {
+        p.drift += 0.03;
+        if (snowMode) {
+          p.y += p.speed * 0.9; p.x += Math.sin(p.drift) * 0.65;
+          if (p.y > gh + 8) { p.y = -8; p.x = Math.random() * gw; }
+          wCtx.beginPath(); wCtx.arc(p.x, p.y, p.r * 0.85, 0, Math.PI * 2);
+          wCtx.fillStyle = 'rgba(255, 255, 255, 0.92)'; wCtx.fill();
+        } else {
+          p.y -= p.speed * 0.95; p.x += Math.cos(p.drift) * 0.9;
+          if (p.y < -18) { p.y = gh + 14; p.x = Math.random() * gw; }
+          if (p.kind === 'duck') { wCtx.font = '18px serif'; wCtx.fillText('🦆', p.x, p.y); }
+          else if (p.kind === 'candy') { wCtx.font = '15px serif'; wCtx.fillText('🍬', p.x, p.y); }
+          else {
+            wCtx.beginPath(); wCtx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
+            wCtx.strokeStyle = p.color; wCtx.lineWidth = 1.6;
+            wCtx.fillStyle = 'rgba(255,255,255,0.16)'; wCtx.fill(); wCtx.stroke();
+          }
+        }
+      });
+
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.life -= 0.028;
+        if (s.life <= 0) { sparkles.splice(i, 1); continue; }
+        fxCtx.globalAlpha = s.life; fxCtx.fillStyle = s.color;
+        fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2); fxCtx.fill();
+      }
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const f = fireworks[i]; f.x += f.vx; f.y += f.vy; f.vy += 0.055; f.vx *= 0.985; f.life -= 0.018;
+        if (f.life <= 0) { fireworks.splice(i, 1); continue; }
+        fxCtx.globalAlpha = f.life; fxCtx.fillStyle = f.color;
+        fxCtx.beginPath(); fxCtx.arc(f.x, f.y, f.size, 0, Math.PI * 2); fxCtx.fill();
+      }
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i]; c.x += c.vx; c.y += c.vy; c.rot += c.vrot;
+        if (c.y > fxCanvas.height + 20) { confetti.splice(i, 1); continue; }
+        fxCtx.save(); fxCtx.globalAlpha = 0.92; fxCtx.translate(c.x, c.y);
+        fxCtx.rotate((c.rot * Math.PI) / 180); fxCtx.fillStyle = c.color;
+        fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); fxCtx.restore();
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+
+    /* =========================================================
+       5. INTERACTIONS & SHORTCUTS
+       ========================================================= */
+    let lastTrail = 0;
+    window.addEventListener('mousemove', (e) => {
+      const now = performance.now();
+      if (now - lastTrail > 38) {
+        lastTrail = now;
+        sparkles.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8 + 0.3, life: 0.85, size: 2.2 + Math.random() * 2, color: Math.random() > 0.4 ? '#ffe066' : '#ffffff' });
+      }
+    });
+    window.addEventListener('click', (e) => spawnBurst(e.clientX, e.clientY, 10));
+
+    document.querySelectorAll('[data-toggle]').forEach(el => {
+      el.addEventListener('click', (e) => { e.stopPropagation(); toggleItem(Number(el.dataset.toggle)); });
+    });
+    document.getElementById('cabinWindow').addEventListener('click', (e) => { e.stopPropagation(); toggleItem(6); });
+
+    monsterWrap.addEventListener('click', () => {
+      SFX.playSqueak(); bounceFluff();
+      const cheers = ["Hehe! That tickles! 💙", "You can do it! ⭐", "So funny! 😂", "High five! ✋"];
+      say(cheers[Math.floor(Math.random() * cheers.length)]);
+    });
+
+    document.getElementById('btnMixUp').addEventListener('click', mixUpAll);
+    document.getElementById('btnFixAll').addEventListener('click', fixAll);
+    document.getElementById('btnParty').addEventListener('click', () => {
+      if (partyOn) { launchFireworks(); spawnConfetti(60); } else setParty(true);
+    });
+    partyBanner.addEventListener('click', () => setParty(false));
+
+    const btnSound = document.getElementById('btnSound');
+    btnSound.addEventListener('click', () => { btnSound.textContent = SFX.toggleMute() ? '🔇' : '🔊'; });
+
+    const btnVoice = document.getElementById('btnVoice');
+    btnVoice.addEventListener('click', () => { btnVoice.textContent = SFX.toggleVoice() ? '💬 Voice: ON' : '💬 Voice: OFF'; });
+
+    const btnPuppet = document.getElementById('btnPuppet');
+    function setPuppetTalking(on) {
+      isTalking = on;
+      monsterWrap.classList.toggle('talking', on);
+      btnPuppet.classList.toggle('puppet-active', on);
+      updateFluffFace();
+    }
+    btnPuppet.addEventListener('mousedown', () => setPuppetTalking(true));
+    btnPuppet.addEventListener('mouseup', () => setPuppetTalking(false));
+    btnPuppet.addEventListener('mouseleave', () => setPuppetTalking(false));
+
+    const helpModal = document.getElementById('helpModal');
+    document.getElementById('btnHelp').addEventListener('click', () => helpModal.classList.add('open'));
+    document.getElementById('closeHelp').addEventListener('click', () => helpModal.classList.remove('open'));
+    document.getElementById('closeHelpBtn').addEventListener('click', () => helpModal.classList.remove('open'));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'Escape') { helpModal.classList.remove('open'); medalsModal.classList.remove('open'); medalStage.classList.remove('show'); return; }
+      if (e.code === 'Space') { e.preventDefault(); if (!isTalking) setPuppetTalking(true); return; }
+      const k = e.key.toLowerCase();
+      if (k >= '1' && k <= '6') toggleItem(Number(k));
+      else if (k === 'm') mixUpAll();
+      else if (k === 'p') setParty(!partyOn);
+      else if (k === 'c') { callOverlay.classList.remove('hidden-call'); SFX.startRing(); }
+    });
+    window.addEventListener('keyup', (e) => { if (e.code === 'Space') setPuppetTalking(false); });
+
+    window.addEventListener('resize', resizeCanvases);
+    window.onload = function () { resizeCanvases(); updateFluffFace(); animate(); };
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Fluff's Magic Snow Globe",
+  "description": "Interactive New Year English classroom activity featuring Fluff and his Magic Snow Globe with 6 Mix-Up to Fixed transformations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
