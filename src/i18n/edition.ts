@@ -62,6 +62,7 @@ export function resolveAppEdition(search: string = '', envEdition?: string): Edi
     edition: 'global',
     lockedLanguage: null,
     initialLanguage: langParam ?? 'es',
+    hasExplicitLanguageParam: langParam !== null,
     storageKey: GLOBAL_ROSTER_STORAGE_KEY,
   };
 }

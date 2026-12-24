@@ -62,6 +62,9 @@ test('shouldRequireAccessGate bypasses wife English-only edition and respects en
   assert.equal(readUnlockedFlag(storage), true);
 });
 
+import { resolveAppEdition } from '../i18n/edition';
+import { isCreatorKitMode } from './accessGate';
+
 test('findStaticVoiceUrl resolves bundled studio MP3 clips across ES, PT, and EN', () => {
   assert.equal(
     findStaticVoiceUrl(ES_LOCALE.canonicalVoices.welcomeStage, 'es'),
@@ -76,4 +79,25 @@ test('findStaticVoiceUrl resolves bundled studio MP3 clips across ES, PT, and EN
     '/assets/audio/voices/en/wrongTry.mp3'
   );
   assert.equal(findStaticVoiceUrl('Some completely custom pupil name phrase', 'en'), null);
+});
+
+test('Amazon KDP ?lang=es|en|pt direct links skip language picker while keeping gate unless code is supplied', () => {
+  const esKdp = resolveAppEdition('?lang=es&code=FLUFF2026');
+  assert.equal(esKdp.edition, 'global');
+  assert.equal(esKdp.initialLanguage, 'es');
+  assert.equal(esKdp.hasExplicitLanguageParam, true);
+
+  const ptKdp = resolveAppEdition('?lang=pt&code=FLUFF2026');
+  assert.equal(ptKdp.initialLanguage, 'pt');
+  assert.equal(ptKdp.hasExplicitLanguageParam, true);
+
+  const enKdp = resolveAppEdition('?lang=en&code=FLUFF2026');
+  assert.equal(enKdp.initialLanguage, 'en');
+  assert.equal(enKdp.hasExplicitLanguageParam, true);
+
+  const globalRoot = resolveAppEdition('?code=FLUFF2026');
+  assert.equal(globalRoot.hasExplicitLanguageParam, false);
+
+  assert.equal(isCreatorKitMode('?creator=kit'), true);
+  assert.equal(isCreatorKitMode('?lang=es'), false);
 });

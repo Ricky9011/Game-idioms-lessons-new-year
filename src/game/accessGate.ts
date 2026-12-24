@@ -79,3 +79,8 @@ export function writeUnlockedFlag(storage: Pick<Storage, 'setItem'> | null | und
     // Ignore storage quota / iframe restrictions
   }
 }
+
+export function isCreatorKitMode(search: string = ''): boolean {
+  const params = new URLSearchParams(search.startsWith('?') ? search : `?${search}`);
+  return params.get('creator') === 'kit';
+}

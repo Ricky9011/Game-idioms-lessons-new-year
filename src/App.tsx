@@ -24,10 +24,12 @@ import {
   StudentMedalsModal,
 } from './components/StudentMedalsModal';
 import { AccessCodeGate } from './components/AccessCodeGate';
+import { CreatorKitHub } from './components/CreatorKitHub';
 import { TeacherControlBar } from './components/TeacherControlBar';
 import { TeacherHelpModal } from './components/TeacherHelpModal';
 import {
   extractAccessCodeFromSearch,
+  isCreatorKitMode,
   isValidAccessCode,
   parseAcceptedAccessCodes,
   readUnlockedFlag,
@@ -167,11 +169,17 @@ export default function App() {
   const [language, setLanguage] = useState<StudyLanguage>(editionConfig.initialLanguage);
   const locale = useMemo(() => getLocale(language), [language]);
 
+  const [showCreatorKit, setShowCreatorKit] = useState<boolean>(
+    () => typeof window !== 'undefined' && isCreatorKitMode(window.location.search)
+  );
+
   const initialScreen: AppScreen = useMemo(() => {
     if (initialAutostart) return 'stage';
-    if (editionConfig.edition === 'single-language') return 'setup';
+    if (editionConfig.edition === 'single-language' || editionConfig.hasExplicitLanguageParam) {
+      return 'setup';
+    }
     return 'language';
-  }, [initialAutostart, editionConfig.edition]);
+  }, [initialAutostart, editionConfig.edition, editionConfig.hasExplicitLanguageParam]);
 
   const initialSavedSession = useMemo(() => {
     if (typeof window === 'undefined') return null;
@@ -1240,8 +1248,24 @@ export default function App() {
       <TeacherHelpModal open={helpOpen} locale={locale} onClose={() => setHelpOpen(false)} />
 
       {/* Digital Kit Access Gate (PDF Buyers only; bypassed on Wife's ?mode=english Edition) */}
-      {needsAccessGate && !isAccessUnlocked && (
+      {!showCreatorKit && needsAccessGate && !isAccessUnlocked && (
         <AccessCodeGate onSubmitCode={handleSubmitAccessCode} />
+      )}
+
+      {/* Private Creator Publishing Kit Hub (?creator=kit) */}
+      {showCreatorKit && (
+        <div className="fixed inset-0 z-[100] overflow-y-auto bg-slate-950">
+          <CreatorKitHub
+            onBackToGame={() => {
+              setShowCreatorKit(false);
+              if (typeof window !== 'undefined') {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('creator');
+                window.history.replaceState({}, '', `${url.pathname}${url.search}`);
+              }
+            }}
+          />
+        </div>
       )}
     </div>
   );

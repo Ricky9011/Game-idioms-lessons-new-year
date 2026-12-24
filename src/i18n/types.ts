@@ -18,6 +18,7 @@ export interface EditionConfig {
   edition: AppEdition;
   lockedLanguage: StudyLanguage | null;
   initialLanguage: StudyLanguage;
+  hasExplicitLanguageParam?: boolean;
   storageKey: string;
 }
 
