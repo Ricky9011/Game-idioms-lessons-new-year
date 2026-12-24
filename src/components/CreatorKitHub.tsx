@@ -52,6 +52,41 @@ const KDP_BOOKS: readonly DownloadItem[] = [
   },
 ];
 
+const KDP_COVERS: readonly DownloadItem[] = [
+  {
+    title: 'Portada Tapa Blanda KDP — Español (PDF)',
+    subtitle: 'Contraportada + lomo + portada · 17.316×8.75" exacto con zona libre para código de barras',
+    badge: 'ES · COVER',
+    href: '/kits/KDP_Portada_TapaBlanda_Espanol_17.32x8.75.pdf',
+    filename: 'KDP_Portada_TapaBlanda_Espanol_17.32x8.75.pdf',
+    sizeLabel: '596 KB · 17.32×8.75"',
+  },
+  {
+    title: 'Paperback Wrap Cover KDP — English (PDF)',
+    subtitle: 'Back + spine + front · Exact 17.316×8.75" bleed with reserved ISBN barcode area',
+    badge: 'EN · COVER',
+    href: '/kits/KDP_Cover_Paperback_English_17.32x8.75.pdf',
+    filename: 'KDP_Cover_Paperback_English_17.32x8.75.pdf',
+    sizeLabel: '596 KB · 17.32×8.75"',
+  },
+  {
+    title: 'Capa Brochura KDP — Português (PDF)',
+    subtitle: 'Contracapa + lombada + capa · 17.316×8.75" com espaço livre para código de barras',
+    badge: 'PT · COVER',
+    href: '/kits/KDP_Capa_Brochura_Portugues_17.32x8.75.pdf',
+    filename: 'KDP_Capa_Brochura_Portugues_17.32x8.75.pdf',
+    sizeLabel: '599 KB · 17.32×8.75"',
+  },
+  {
+    title: 'ZIP Todas las Portadas (3 Wrap PDF + 3 Kindle/Tiendas JPG 300 DPI)',
+    subtitle: 'Incluye las 3 portadas tapa blanda + 3 portadas cuadradas 2550×2550 px para Kindle/Payhip/Estante',
+    badge: 'ZIP · 6 PORTADAS',
+    href: '/kits/Portadas_KDP_Kindle_y_Tiendas_Fluff.zip',
+    filename: 'Portadas_KDP_Kindle_y_Tiendas_Fluff.zip',
+    sizeLabel: '3.8 MB · 6 archivos',
+  },
+];
+
 const DIGITAL_KITS: readonly DownloadItem[] = [
   {
     title: 'ZIP Completo — Payhip & Estante.store (Trilingüe)',
@@ -276,9 +311,32 @@ export const CreatorKitHub: React.FC<{ onBackToGame: () => void }> = ({ onBackTo
               </div>
             ))}
           </div>
-          <div className="rounded-xl bg-slate-900/80 border border-slate-800 px-4 py-3 text-xs text-slate-300">
-            <strong className="text-amber-300">Tip Portada Tapa Blanda KDP (28 págs, papel Premium Color 8.5×8.5"):</strong>{' '}
-            Ancho total portada+lomo+contraportada = <strong>17.32 in × 8.75 in</strong> (lomo ≈ 0.066 in sin texto; deja libre la esquina inferior derecha de la contraportada de 2×1.2 in para el código de barras de Amazon).
+          <div className="rounded-2xl bg-slate-900/70 border border-amber-400/25 p-4 space-y-3">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              Portadas Tapa Blanda KDP (17.316 × 8.75 in con lomo y zona de código de barras) + Kindle 300 DPI
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {KDP_COVERS.map((item) => (
+                <a
+                  key={item.filename}
+                  href={item.href}
+                  download={item.filename}
+                  className="rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 p-3 flex flex-col justify-between gap-2 transition"
+                >
+                  <div>
+                    <span className="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">
+                      {item.badge}
+                    </span>
+                    <div className="text-xs font-black text-white mt-1.5 leading-snug">{item.title}</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5 leading-snug">{item.subtitle}</div>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-bold text-amber-300 pt-1">
+                    <span>{item.sizeLabel}</span>
+                    <Download className="w-3.5 h-3.5" />
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 

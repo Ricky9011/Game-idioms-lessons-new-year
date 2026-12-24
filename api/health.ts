@@ -7,7 +7,11 @@ export default function handler(_req: IncomingMessage, res: ServerResponse) {
     JSON.stringify({
       ok: true,
       runtime: 'vercel-serverless',
-      ttsConfigured: Boolean(process.env.GEMINI_API_KEY),
+      ttsConfigured: Boolean(
+        process.env.GEMINI_API_KEY ||
+          process.env.VITE_GEMINI_API_KEY ||
+          process.env.GOOGLE_API_KEY
+      ),
       supportedLanguages: ['es-419', 'pt-BR', 'en-GB'],
       voicePersona: 'Fluff (Soft Animated Childlike Pixar Voice)',
     })
