@@ -63,7 +63,6 @@ test('shouldRequireAccessGate bypasses wife English-only edition and respects en
 });
 
 import { resolveAppEdition } from '../i18n/edition';
-import { isCreatorKitMode } from './accessGate';
 
 test('findStaticVoiceUrl resolves bundled studio MP3 clips across ES, PT, and EN', () => {
   assert.equal(
@@ -97,7 +96,4 @@ test('Amazon KDP ?lang=es|en|pt direct links skip language picker while keeping 
 
   const globalRoot = resolveAppEdition('?code=FLUFF2026');
   assert.equal(globalRoot.hasExplicitLanguageParam, false);
-
-  assert.equal(isCreatorKitMode('?creator=kit'), true);
-  assert.equal(isCreatorKitMode('?lang=es'), false);
 });

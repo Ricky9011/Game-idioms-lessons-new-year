@@ -15,7 +15,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|kits/|src/).*)",
+      "source": "/((?!api/|assets/|src/).*)",
       "destination": "/index.html"
     }
   ]
