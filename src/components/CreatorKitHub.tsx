@@ -9,10 +9,12 @@ import {
   FileArchive,
   GraduationCap,
   Image as ImageIcon,
+  Loader2,
   QrCode,
   Sparkles,
   Store,
 } from 'lucide-react';
+import { downloadMasterKitZip, type MasterZipProgress } from '../utils/masterKitZip';
 
 const LIVE_URL = 'https://fluffy-new-year-magic.vercel.app';
 
@@ -239,6 +241,23 @@ Alguém sacudiu forte demais o Globo de Neve Mágico de Fluff e tudo ficou de ca
 
 export const CreatorKitHub: React.FC<{ onBackToGame: () => void }> = ({ onBackToGame }) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [zipProgress, setZipProgress] = useState<MasterZipProgress | null>(null);
+  const [zipDoneCount, setZipDoneCount] = useState<number | null>(null);
+  const [zipError, setZipError] = useState<string | null>(null);
+
+  const handleDownloadMasterZip = async () => {
+    if (zipProgress) return;
+    setZipError(null);
+    setZipDoneCount(null);
+    try {
+      const count = await downloadMasterKitZip((p) => setZipProgress(p));
+      setZipDoneCount(count);
+    } catch (err) {
+      setZipError(err instanceof Error ? err.message : 'Error al armar el ZIP completo.');
+    } finally {
+      setZipProgress(null);
+    }
+  };
 
   const handleCopy = (id: string, text: string) => {
     if (navigator.clipboard) {
@@ -291,15 +310,58 @@ export const CreatorKitHub: React.FC<{ onBackToGame: () => void }> = ({ onBackTo
             <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
               Carpetas listas por plataforma: <strong>01 Amazon KDP</strong> (3 libros + 3 portadas tapa blanda + 3 Kindle JPG + keywords), <strong>02 Payhip &amp; Estante</strong>, <strong>03 Teachers Pay Teachers</strong>, <strong>04 Ilustraciones 300 DPI + 5 QRs</strong> y <strong>05 Manuales + Promoción (Reels, TikTok, WhatsApp, Pinterest)</strong>.
             </p>
+            {zipProgress && (
+              <div className="pt-1 space-y-1">
+                <div className="text-xs font-bold text-amber-200">
+                  Paso {zipProgress.step}/{zipProgress.total}: {zipProgress.label}
+                </div>
+                <div className="w-full max-w-md h-2 rounded-full bg-slate-900 overflow-hidden">
+                  <div
+                    className="h-full bg-amber-400 transition-all duration-200"
+                    style={{ width: `${Math.round((zipProgress.step / zipProgress.total) * 100)}%` }}
+                  />
+                </div>
+              </div>
+            )}
+            {zipDoneCount !== null && !zipProgress && (
+              <div className="text-xs font-bold text-emerald-300 pt-1">
+                ¡Listo! Se descargó Fluff_Master_Kit_Completo_2026.zip con {zipDoneCount} archivos organizados.
+              </div>
+            )}
+            {zipError && (
+              <div className="text-xs font-bold text-rose-300 pt-1">
+                {zipError}
+              </div>
+            )}
           </div>
-          <a
-            href="/kits/Fluff_Master_Kit_Completo_2026.zip"
-            download="Fluff_Master_Kit_Completo_2026.zip"
-            className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-lg transition cursor-pointer"
-          >
-            <Download className="w-5 h-5" />
-            <span>Descargar ZIP Maestro (37 MB)</span>
-          </a>
+          <div className="shrink-0 flex flex-col gap-2">
+            <button
+              type="button"
+              data-testid="download-master-zip-btn"
+              disabled={Boolean(zipProgress)}
+              onClick={handleDownloadMasterZip}
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 disabled:opacity-70 text-slate-950 font-black text-sm sm:text-base shadow-lg transition cursor-pointer"
+            >
+              {zipProgress ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                <Download className="w-5 h-5" />
+              )}
+              <span>
+                {zipProgress
+                  ? `Empaquetando (${zipProgress.step}/${zipProgress.total})...`
+                  : 'Descargar ZIP Maestro (Todo)'}
+              </span>
+            </button>
+            <a
+              href="/kits/Manuales_y_Promocion_Fluff_2026.zip"
+              download="Manuales_y_Promocion_Fluff_2026.zip"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-amber-200 font-bold text-xs transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Solo Manuales y Promoción (ZIP 15 KB)
+            </a>
+          </div>
         </section>
 
         {/* Section 1: Amazon KDP 28-page Bleed Books */}
