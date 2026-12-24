@@ -32,7 +32,7 @@ const KDP_BOOKS: readonly DownloadItem[] = [
     badge: 'ES · KDP',
     href: '/kits/KDP_Libro_Espanol_Fluff_28p_Bleed.pdf',
     filename: 'KDP_Libro_Espanol_Fluff_28p_Bleed.pdf',
-    sizeLabel: '4.1 MB · 28 págs',
+    sizeLabel: '3.6 MB · 28 págs',
   },
   {
     title: 'Amazon KDP — English Edition (28 pages)',
@@ -40,7 +40,7 @@ const KDP_BOOKS: readonly DownloadItem[] = [
     badge: 'EN · KDP',
     href: '/kits/KDP_Book_English_Fluff_28p_Bleed.pdf',
     filename: 'KDP_Book_English_Fluff_28p_Bleed.pdf',
-    sizeLabel: '4.1 MB · 28 pages',
+    sizeLabel: '3.6 MB · 28 pages',
   },
   {
     title: 'Amazon KDP — Edição Português Brasil (28 págs)',
@@ -48,18 +48,18 @@ const KDP_BOOKS: readonly DownloadItem[] = [
     badge: 'PT · KDP',
     href: '/kits/KDP_Livro_Portugues_Fluff_28p_Bleed.pdf',
     filename: 'KDP_Livro_Portugues_Fluff_28p_Bleed.pdf',
-    sizeLabel: '4.1 MB · 28 págs',
+    sizeLabel: '3.6 MB · 28 págs',
   },
 ];
 
 const DIGITAL_KITS: readonly DownloadItem[] = [
   {
     title: 'ZIP Completo — Payhip & Estante.store (Trilingüe)',
-    subtitle: 'Incluye los 4 PDFs listos: Acceso QR + Cuento Trilingüe + Colorear + Guía Padres',
+    subtitle: 'Incluye los 4 PDFs listos con el Fluff real del juego: Acceso QR + Cuento + Colorear + Guía',
     badge: 'ZIP · PAYHIP',
     href: '/kits/Kit_Digital_Payhip_Estante_Fluff_ES_PT_EN.zip',
     filename: 'Kit_Digital_Payhip_Estante_Fluff_ES_PT_EN.zip',
-    sizeLabel: '3.9 MB · 4 PDFs',
+    sizeLabel: '3.5 MB · 4 PDFs',
   },
   {
     title: 'Teachers Pay Teachers — Classroom Edition Pack (EN)',
@@ -67,15 +67,15 @@ const DIGITAL_KITS: readonly DownloadItem[] = [
     badge: 'TpT · EN-GB',
     href: '/kits/TpT_Classroom_Edition_Fluff_EN_Pack.pdf',
     filename: 'TpT_Classroom_Edition_Fluff_EN_Pack.pdf',
-    sizeLabel: '3.1 MB · 12 pages',
+    sizeLabel: '2.6 MB · 12 pages',
   },
   {
-    title: 'Pack Ilustraciones 300 DPI (2550×2550 px) + 5 QRs PNG',
-    subtitle: '8 escenas Pixar limpias + 4 láminas colorear a 300 DPI + 5 códigos QR transparentes',
+    title: 'Pack Ilustraciones 300 DPI (2550×2550 px) + Fluff Original + 5 QRs',
+    subtitle: '8 escenas Pixar con tu Fluff turquesa real + 4 colorear a 300 DPI + Fluff original + 5 QRs PNG',
     badge: '300 DPI · ART',
     href: '/kits/Ilustraciones_300DPI_2550x2550_Fluff.zip',
     filename: 'Ilustraciones_300DPI_2550x2550_Fluff.zip',
-    sizeLabel: '13 MB · 17 PNG/JPG',
+    sizeLabel: '12 MB · 18 archivos',
   },
 ];
 
