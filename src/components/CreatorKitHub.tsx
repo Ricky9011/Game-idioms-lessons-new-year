@@ -278,6 +278,30 @@ export const CreatorKitHub: React.FC<{ onBackToGame: () => void }> = ({ onBackTo
           </button>
         </header>
 
+        {/* Master 1-Click All-in-One ZIP Banner */}
+        <section className="rounded-3xl bg-gradient-to-r from-amber-500/20 via-emerald-500/15 to-sky-500/20 border-2 border-amber-400/50 p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5 shadow-xl shadow-amber-950/30">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">
+              <FileArchive className="w-3.5 h-3.5" />
+              Recomendado · 1 Solo Clic · 44 Archivos Organizados
+            </span>
+            <h2 className="text-xl sm:text-2xl font-black text-white">
+              Descargar TODO el Kit Completo en 1 Solo ZIP
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
+              Carpetas listas por plataforma: <strong>01 Amazon KDP</strong> (3 libros + 3 portadas tapa blanda + 3 Kindle JPG + keywords), <strong>02 Payhip &amp; Estante</strong>, <strong>03 Teachers Pay Teachers</strong>, <strong>04 Ilustraciones 300 DPI + 5 QRs</strong> y <strong>05 Manuales + Promoción (Reels, TikTok, WhatsApp, Pinterest)</strong>.
+            </p>
+          </div>
+          <a
+            href="/kits/Fluff_Master_Kit_Completo_2026.zip"
+            download="Fluff_Master_Kit_Completo_2026.zip"
+            className="shrink-0 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-lg transition cursor-pointer"
+          >
+            <Download className="w-5 h-5" />
+            <span>Descargar ZIP Maestro (37 MB)</span>
+          </a>
+        </section>
+
         {/* Section 1: Amazon KDP 28-page Bleed Books */}
         <section className="space-y-3">
           <div className="flex items-center gap-2 text-amber-300 font-black text-lg">

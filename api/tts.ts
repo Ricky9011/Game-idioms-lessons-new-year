@@ -138,10 +138,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const apiKey =
-    process.env.GEMINI_API_KEY ||
-    process.env.VITE_GEMINI_API_KEY ||
-    process.env.GOOGLE_API_KEY;
+  const apiKey = (() => {
+    const direct =
+      process.env.GEMINI_API_KEY ||
+      process.env.VITE_GEMINI_API_KEY ||
+      process.env.GOOGLE_API_KEY ||
+      process.env.GEMINIS ||
+      process.env.geminis ||
+      process.env.GEMINI ||
+      process.env.gemini;
+    if (direct) return direct.trim();
+    for (const [key, val] of Object.entries(process.env)) {
+      if (val && /^geminis?(_api_key|_key)?$/i.test(key)) {
+        return val.trim();
+      }
+    }
+    return '';
+  })();
   if (!apiKey) {
     sendJson(res, 200, { fallback: true, reason: 'missing_key' });
     return;
