@@ -592,17 +592,18 @@ export const PT_LOCALE: LocaleBundle = {
     levelClearSpeech: 'Oba! Trabalho de equipe maravilhoso!',
   },
   diploma: {
-    rosterModalTitle: 'Diplomas e Medalhas · 1 Ano Estudando',
+    rosterModalTitle: 'Feliz Ano Novo! Diplomas de Herói Mágico',
     rosterModalSubtitle: 'Entregue o diploma oficial de cada criança, baixe como foto para enviar aos pais ou imprima!',
     awardDiplomaBtn: 'Abrir Diploma',
     awardedBadge: 'Entregue',
     closeBtn: 'Fechar',
     celebrationKicker: 'Certificado Oficial do Globo Mágico',
-    certificateTitle: '1 Ano Estudando!',
-    certificateSubtitle: 'Parabéns por um ano maravilhoso aprendendo!',
+    certificateTitle: 'Feliz Ano Novo!',
+    certificateSubtitle: 'Você Salvou a Magia das Festas!',
     awardedToLabel: 'Concedido com muito orgulho a',
-    achievementLine: (languageName) =>
-      `Por completar com alegria, dedicação e trabalho em equipe um ano incrível estudando ${languageName} com o Fluff!`,
+    heroBadgeLabel: 'Herói Mágico',
+    achievementLine: () =>
+      'Obrigado por ajudar o Fluff a consertar toda a bagunça e salvar o Natal e o Ano Novo! Você é um verdadeiro Herói!',
     closingPhrasePrompt: 'Leiam juntos em voz alta para comemorar:',
     closingPhrase: '“Obrigado, Fluff! Feliz Ano Novo!”',
     signatureLine: 'Com neve e estrelinhas, Fluff',
@@ -614,7 +615,7 @@ export const PT_LOCALE: LocaleBundle = {
     nextStudentBtn: (name) => `Próximo diploma: ${name} →`,
     allAwardedDoneBtn: 'Encerrar cerimônia!',
     diplomaSpeech: (name) =>
-      `Parabéns, ${name}! Um ano maravilhoso estudando! Feliz Ano Novo!`,
+      `Parabéns, ${name}! Obrigado por ajudar o Fluff a salvar a magia das festas! Feliz Ano Novo!`,
     dateLocale: 'pt-BR',
   },
   guideModal: {
@@ -635,7 +636,7 @@ export const PT_LOCALE: LocaleBundle = {
       },
       {
         time: '50–60 min',
-        title: 'Dança da Estátua e Diplomas de 1 Ano',
+        title: 'Dança da Estátua e Diplomas de Herói Mágico',
         detail: '3 min de Freeze Dance e entrega dos diplomas prontos para baixar como foto ou imprimir.',
       },
     ],

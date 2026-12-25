@@ -592,17 +592,18 @@ export const ES_LOCALE: LocaleBundle = {
     levelClearSpeech: '¡Hurra! ¡Excelente trabajo en equipo!',
   },
   diploma: {
-    rosterModalTitle: 'Diplomas y Medallas · 1 Año Estudiando',
+    rosterModalTitle: '¡Feliz Año Nuevo! Diplomas de Héroe Mágico',
     rosterModalSubtitle: 'Entrega a cada niño su diploma oficial, descárgalo como foto para sus papás o imprímelo.',
     awardDiplomaBtn: 'Ver Diploma',
     awardedBadge: 'Entregado',
     closeBtn: 'Cerrar',
     celebrationKicker: 'Certificado Oficial de la Bola Mágica',
-    certificateTitle: '¡1 Año Estudiando!',
-    certificateSubtitle: '¡Felicidades por un año maravilloso aprendiendo!',
+    certificateTitle: '¡Feliz Año Nuevo!',
+    certificateSubtitle: '¡Salvaste la Magia de las Fiestas!',
     awardedToLabel: 'Otorgado con mucho orgullo a',
-    achievementLine: (languageName) =>
-      `Por completar con alegría, esfuerzo y trabajo en equipo un gran año estudiando ${languageName} junto a Fluff.`,
+    heroBadgeLabel: 'Héroe Mágico',
+    achievementLine: () =>
+      '¡Gracias por ayudar a Fluff a arreglar el gran desorden y salvar la Navidad y el Año Nuevo! ¡Eres un verdadero Héroe!',
     closingPhrasePrompt: 'Digan juntos en voz alta para celebrar:',
     closingPhrase: '“¡Gracias, Fluff! ¡Feliz Año Nuevo!”',
     signatureLine: 'Con nieve y estrellitas, Fluff',
@@ -614,7 +615,7 @@ export const ES_LOCALE: LocaleBundle = {
     nextStudentBtn: (name) => `Siguiente diploma: ${name} →`,
     allAwardedDoneBtn: '¡Finalizar ceremonia!',
     diplomaSpeech: (name) =>
-      `¡Felicidades, ${name}! ¡Un año increíble estudiando! ¡Feliz Año Nuevo!`,
+      `¡Felicidades, ${name}! ¡Gracias por ayudar a Fluff a salvar la Navidad! ¡Feliz Año Nuevo!`,
     dateLocale: 'es-MX',
   },
   guideModal: {
@@ -635,7 +636,7 @@ export const ES_LOCALE: LocaleBundle = {
       },
       {
         time: '50–60 min',
-        title: 'Fiesta Congelados y Diplomas de 1 Año',
+        title: 'Fiesta Congelados y Diplomas de Héroe Mágico',
         detail: '3 min de baile Freeze Dance y entrega de diplomas personalizados listos para descargar como foto o imprimir.',
       },
     ],

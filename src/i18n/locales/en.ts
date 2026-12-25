@@ -574,17 +574,18 @@ export const EN_LOCALE: LocaleBundle = {
     levelClearSpeech: 'Hooray! Brilliant teamwork!',
   },
   diploma: {
-    rosterModalTitle: '1-Year Study Diplomas & Medals',
+    rosterModalTitle: 'Happy New Year! Magic Hero Diplomas',
     rosterModalSubtitle: 'Award each pupil their official diploma, download it as a photo for parents, or print it!',
     awardDiplomaBtn: 'Open Diploma',
     awardedBadge: 'Awarded',
     closeBtn: 'Close',
     celebrationKicker: 'Official Snow Globe Certificate',
-    certificateTitle: '1 Year Studying!',
-    certificateSubtitle: 'Congratulations on an Amazing Year of Learning!',
+    certificateTitle: 'Happy New Year!',
+    certificateSubtitle: 'You Saved the Holiday Magic!',
     awardedToLabel: 'Proudly Awarded To',
-    achievementLine: (languageName) =>
-      `For one brilliant year studying ${languageName} with joy, courage, and teamwork inside Fluff’s Magic Snow Globe!`,
+    heroBadgeLabel: 'Magic Hero',
+    achievementLine: () =>
+      'Thank you for helping Fluff fix the holiday mix-up and save the New Year! You are a true Snow Globe Hero!',
     closingPhrasePrompt: 'Read aloud together to celebrate:',
     closingPhrase: '“Thank you, Fluff! Happy New Year!”',
     signatureLine: 'Signed with snow & sparkles, Fluff',
@@ -596,7 +597,7 @@ export const EN_LOCALE: LocaleBundle = {
     nextStudentBtn: (name) => `Next Diploma: ${name} →`,
     allAwardedDoneBtn: 'Finish Ceremony!',
     diplomaSpeech: (name) =>
-      `Congratulations, ${name}! One brilliant year of studying! Happy New Year!`,
+      `Congratulations, ${name}! Thank you for helping Fluff save the holiday magic! Happy New Year!`,
     dateLocale: 'en-GB',
   },
   guideModal: {
@@ -617,8 +618,8 @@ export const EN_LOCALE: LocaleBundle = {
       },
       {
         time: '50–60 min',
-        title: 'Freeze Dance & 1-Year Diplomas',
-        detail: '3 min Freeze Dance, then open each pupil’s 1-Year Study Diploma, save as PNG photo or print for parents.',
+        title: 'Freeze Dance & Magic Hero Diplomas',
+        detail: '3 min Freeze Dance, then open each pupil’s Magic Hero Diploma, save as PNG photo or print for parents.',
       },
     ],
     challengesHeader: 'The 6 Challenges',

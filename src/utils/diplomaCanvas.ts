@@ -255,80 +255,199 @@ function drawHangingOrnament(
   ctx.restore();
 }
 
+function drawFourPointSparkle(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  outerR: number,
+  color = '#f59e0b'
+) {
+  ctx.save();
+  ctx.fillStyle = color;
+  const innerR = outerR * 0.26;
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const angle = (Math.PI / 4) * i - Math.PI / 2;
+    const x = cx + Math.cos(angle) * r;
+    const y = cy + Math.sin(angle) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawPineNeedleSpray(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  tangentAngle: number,
+  seed: number
+) {
+  // Draw lush layered pine needle tufts fanning out from the bough stem
+  const layers: Array<{ color: string; len: number; width: number; spread: number }> = [
+    { color: '#14532d', len: 30, width: 3.6, spread: 0.92 },
+    { color: '#15803d', len: 25, width: 3.0, spread: 0.72 },
+    { color: '#16a34a', len: 20, width: 2.3, spread: 0.52 },
+    { color: '#4ade80', len: 13, width: 1.5, spread: 0.34 },
+  ];
+  layers.forEach((layer, li) => {
+    ctx.strokeStyle = layer.color;
+    ctx.lineWidth = layer.width;
+    ctx.lineCap = 'round';
+    for (const side of [-1, 1]) {
+      const jitter = (((seed * 37 + li * 13 + (side > 0 ? 7 : 0)) % 11) - 5) * 0.04;
+      const angle = tangentAngle + side * (layer.spread + jitter);
+      const nx = x + Math.cos(angle) * layer.len;
+      const ny = y + Math.sin(angle) * layer.len;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(nx, ny);
+      ctx.stroke();
+    }
+  });
+}
+
 function drawTopGarlandAndLights(ctx: CanvasRenderingContext2D, W: number) {
   ctx.save();
-  // Festive pine swag curve across top
+  // Lush layered pine garland swags spanning across the top border + gentle corner cascade
   const swags = 4;
-  const startX = 96;
-  const endX = W - 96;
+  const startX = 76;
+  const endX = W - 76;
   const span = (endX - startX) / swags;
 
-  // Pine needle garland
-  ctx.strokeStyle = '#15803d';
-  ctx.lineWidth = 14;
+  // Helper to evaluate a swag curve point & tangent
+  const evalSwag = (i: number, t: number) => {
+    const x1 = startX + i * span;
+    const x2 = x1 + span;
+    const midX = (x1 + x2) / 2;
+    const sagY = i === 0 || i === swags - 1 ? 128 : 114;
+    const y0 = 76;
+    const x = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * midX + t * t * x2;
+    const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * sagY + t * t * y0;
+    const dx = 2 * (1 - t) * (midX - x1) + 2 * t * (x2 - midX);
+    const dy = 2 * (1 - t) * (sagY - y0) + 2 * t * (y0 - sagY);
+    return { x, y, angle: Math.atan2(dy, dx) };
+  };
+
+  // Subtle drop shadow beneath the garland for 3D depth
+  ctx.strokeStyle = 'rgba(20, 83, 45, 0.16)';
+  ctx.lineWidth = 34;
   ctx.lineCap = 'round';
   for (let i = 0; i < swags; i++) {
     const x1 = startX + i * span;
     const x2 = x1 + span;
-    const midX = (x1 + x2) / 2;
+    const sagY = i === 0 || i === swags - 1 ? 128 : 114;
+    ctx.beginPath();
+    ctx.moveTo(x1, 82);
+    ctx.quadraticCurveTo((x1 + x2) / 2, sagY + 6, x2, 82);
+    ctx.stroke();
+  }
+
+  // Thick dark evergreen core stem
+  ctx.strokeStyle = '#14532d';
+  ctx.lineWidth = 18;
+  for (let i = 0; i < swags; i++) {
+    const x1 = startX + i * span;
+    const x2 = x1 + span;
+    const sagY = i === 0 || i === swags - 1 ? 128 : 114;
     ctx.beginPath();
     ctx.moveTo(x1, 76);
-    ctx.quadraticCurveTo(midX, 128, x2, 76);
+    ctx.quadraticCurveTo((x1 + x2) / 2, sagY, x2, 76);
     ctx.stroke();
   }
 
-  // Brighter highlight pine layer
-  ctx.strokeStyle = '#22c55e';
-  ctx.lineWidth = 6;
+  // Dense pine needle sprays along every swag + cascading softly down top-left and top-right corners
+  let seed = 1;
+  for (let i = 0; i < swags; i++) {
+    const steps = 22;
+    for (let s = 0; s <= steps; s++) {
+      const pt = evalSwag(i, s / steps);
+      drawPineNeedleSpray(ctx, pt.x, pt.y, pt.angle, seed++);
+    }
+  }
+  // Corner pine cascades (left & right upper edges)
+  for (let s = 0; s <= 10; s++) {
+    const cy = 84 + s * 16;
+    drawPineNeedleSpray(ctx, 76, cy, Math.PI / 2, seed++);
+    drawPineNeedleSpray(ctx, W - 76, cy, Math.PI / 2, seed++);
+  }
+
+  // Delicate golden tinsel wire weaving along the garland
+  ctx.strokeStyle = 'rgba(253, 224, 71, 0.72)';
+  ctx.lineWidth = 2.4;
   for (let i = 0; i < swags; i++) {
     const x1 = startX + i * span;
     const x2 = x1 + span;
-    const midX = (x1 + x2) / 2;
+    const sagY = i === 0 || i === swags - 1 ? 132 : 118;
     ctx.beginPath();
-    ctx.moveTo(x1, 74);
-    ctx.quadraticCurveTo(midX, 124, x2, 74);
+    ctx.moveTo(x1, 78);
+    ctx.quadraticCurveTo((x1 + x2) / 2, sagY, x2, 78);
     ctx.stroke();
   }
 
-  // Colorful glowing Christmas fairy bulbs along the garland
-  const bulbColors = ['#ef4444', '#facc15', '#38bdf8', '#ec4899', '#22c55e', '#f97316'];
-  let bulbIdx = 0;
+  // Red berry clusters tucked inside the pine swags
   for (let i = 0; i < swags; i++) {
-    const x1 = startX + i * span;
-    const x2 = x1 + span;
-    const midX = (x1 + x2) / 2;
-    for (const t of [0.22, 0.5, 0.78]) {
-      const bx = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * midX + t * t * x2;
-      const by = (1 - t) * (1 - t) * 76 + 2 * (1 - t) * t * 128 + t * t * 76;
-      const col = bulbColors[bulbIdx % bulbColors.length];
-      bulbIdx++;
-
-      // Soft warm glow
-      const glow = ctx.createRadialGradient(bx, by + 4, 2, bx, by + 4, 20);
-      glow.addColorStop(0, `${col}88`);
-      glow.addColorStop(1, `${col}00`);
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(bx, by + 4, 20, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Bulb body
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(bx, by + 4, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(bx - 2.5, by + 1.5, 2.5, 0, Math.PI * 2);
-      ctx.fill();
+    for (const t of [0.16, 0.5, 0.84]) {
+      const pt = evalSwag(i, t);
+      const offsets: Array<[number, number]> = [
+        [-5, -2],
+        [4, 2],
+        [-1, 5],
+      ];
+      offsets.forEach(([ox, oy]) => {
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(pt.x + ox, pt.y + oy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fecaca';
+        ctx.beginPath();
+        ctx.arc(pt.x + ox - 1.3, pt.y + oy - 1.3, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      });
     }
   }
 
-  // Hanging ornaments on left and right sides
-  drawHangingOrnament(ctx, 184, 86, 46, 22, '#dc2626', '#fca5a5');
-  drawHangingOrnament(ctx, 248, 92, 24, 16, '#f59e0b', '#fef08a');
-  drawHangingOrnament(ctx, W - 184, 86, 46, 22, '#dc2626', '#fca5a5');
-  drawHangingOrnament(ctx, W - 248, 92, 24, 16, '#16a34a', '#86efac');
+  // Hanging glossy ornaments on both left and right sides (balanced frame around top banner)
+  drawHangingOrnament(ctx, 174, 96, 48, 23, '#dc2626', '#fca5a5');
+  drawHangingOrnament(ctx, 250, 102, 26, 17, '#f59e0b', '#fef08a');
+  drawHangingOrnament(ctx, 326, 94, 34, 15, '#16a34a', '#86efac');
+  drawHangingOrnament(ctx, W - 174, 96, 48, 23, '#dc2626', '#fca5a5');
+  drawHangingOrnament(ctx, W - 250, 102, 26, 17, '#16a34a', '#86efac');
+  drawHangingOrnament(ctx, W - 326, 94, 34, 15, '#f59e0b', '#fef08a');
+
+  // Warm glowing Christmas fairy bulbs nestled across the lush pine garland
+  const bulbColors = ['#fde047', '#38bdf8', '#f43f5e', '#fb923c', '#4ade80', '#facc15'];
+  let bulbIdx = 0;
+  for (let i = 0; i < swags; i++) {
+    for (const t of [0.12, 0.32, 0.52, 0.72, 0.9]) {
+      const pt = evalSwag(i, t);
+      const col = bulbColors[bulbIdx % bulbColors.length];
+      bulbIdx++;
+
+      // Soft warm fairy-light halo
+      const glow = ctx.createRadialGradient(pt.x, pt.y + 4, 2, pt.x, pt.y + 4, 22);
+      glow.addColorStop(0, `${col}aa`);
+      glow.addColorStop(0.5, `${col}44`);
+      glow.addColorStop(1, `${col}00`);
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y + 4, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bulb body + bright highlight
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y + 4, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(pt.x - 2.2, pt.y + 1.8, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
   ctx.restore();
 }
@@ -485,14 +604,21 @@ export async function renderDiplomaDataUrl({
   ctx.font = '800 22px "Plus Jakarta Sans", system-ui, sans-serif';
   ctx.fillText(`❄  ${d.celebrationKicker.toUpperCase()}  ❄`, W / 2, 161);
 
-  // 6. Joyful Main Christmas Title ("¡1 Año Estudiando!" / "1 Year Studying!")
+  // 6. Joyful Main New Year Title ("Happy New Year!" / "¡Feliz Año Nuevo!" / "Feliz Ano Novo!")
   ctx.fillStyle = '#b91c1c';
   ctx.font = '700 76px "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(d.certificateTitle, W / 2, 246);
+  ctx.fillText(d.certificateTitle, W / 2, 248);
+
+  // Subtle golden 4-point sparkles flanking the main title
+  const titleHalfW = ctx.measureText(d.certificateTitle).width / 2;
+  drawFourPointSparkle(ctx, W / 2 - titleHalfW - 44, 234, 18, '#f59e0b');
+  drawFourPointSparkle(ctx, W / 2 - titleHalfW - 22, 266, 10, '#facc15');
+  drawFourPointSparkle(ctx, W / 2 + titleHalfW + 44, 234, 18, '#f59e0b');
+  drawFourPointSparkle(ctx, W / 2 + titleHalfW + 22, 266, 10, '#facc15');
 
   ctx.fillStyle = '#15803d';
-  ctx.font = '700 30px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(d.certificateSubtitle, W / 2, 304);
+  ctx.font = '700 31px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.fillText(d.certificateSubtitle, W / 2, 308);
 
   // 7. Left-Side 3D Fluff Inside a Festive Christmas Wreath + Golden Medal Seal
   const fluffCx = 345;
@@ -629,24 +755,28 @@ export async function renderDiplomaDataUrl({
   ctx.lineTo(rightCx + 290, 530);
   ctx.stroke();
 
-  // Bright Festive Emerald Language Badge
-  drawRoundedRect(ctx, rightCx - 175, 552, 350, 48, 24);
+  // Bright Festive Emerald Hero Badge ("★ MAGIC HERO ★")
+  const badgeLabel = `★  ${d.heroBadgeLabel.toUpperCase()}  ★`;
+  ctx.font = '800 22px "Plus Jakarta Sans", system-ui, sans-serif';
+  const badgeW = Math.max(350, Math.ceil(ctx.measureText(badgeLabel).width) + 74);
+  drawRoundedRect(ctx, rightCx - badgeW / 2, 552, badgeW, 48, 24);
   ctx.fillStyle = '#15803d';
   ctx.fill();
   ctx.lineWidth = 2.5;
   ctx.strokeStyle = '#fde047';
   ctx.stroke();
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 22px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(`★  ${locale.languageDisplayName.toUpperCase()}  ★`, rightCx, 577);
+  ctx.fillText(badgeLabel, rightCx, 577);
 
-  // Achievement Message (Wrapped cleanly with high contrast)
+  // Thank-You Hero Message (Wrapped cleanly with balanced spacing above the 6 stars)
   ctx.fillStyle = '#334155';
-  ctx.font = '700 27px "Plus Jakarta Sans", system-ui, sans-serif';
+  ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif';
   const bodyText = d.achievementLine(locale.languageDisplayName);
-  const lines = wrapTextLines(ctx, bodyText, 740);
+  const lines = wrapTextLines(ctx, bodyText, 760);
+  const bodyStartY = lines.length >= 3 ? 640 : 656;
+  const lineStep = lines.length >= 3 ? 38 : 42;
   lines.forEach((line, idx) => {
-    ctx.fillText(line, rightCx, 650 + idx * 40);
+    ctx.fillText(line, rightCx, bodyStartY + idx * lineStep);
   });
 
   // 9. Six Bright Sparkling Golden Stars Row

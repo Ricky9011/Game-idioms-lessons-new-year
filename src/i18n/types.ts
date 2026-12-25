@@ -356,6 +356,7 @@ export interface LocaleBundle {
     certificateTitle: string;
     certificateSubtitle: string;
     awardedToLabel: string;
+    heroBadgeLabel: string;
     achievementLine: (languageDisplayName: string) => string;
     closingPhrasePrompt: string;
     closingPhrase: string;
